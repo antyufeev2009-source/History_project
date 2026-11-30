@@ -1504,6 +1504,46 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
     }
+
+    /* ===== ИЗОЛЯЦИЯ РАЗДЕЛОВ (ГАЛЕРЕЯ И ВИКТОРИНА) ===== */
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    main {
+      flex: 1 0 auto;
+    }
+    .main-nav a.is-active {
+      color: var(--brass-light);
+      font-weight: 600;
+      position: relative;
+    }
+    .main-nav a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 2px;
+      background: var(--brass);
+      border-radius: 2px;
+    }
+    .mobile-nav a.is-active {
+      background: var(--panel);
+      color: var(--brass-light);
+      font-weight: 600;
+    }
+    #gallery-section.is-isolated,
+    #quiz-section.is-isolated {
+      border-top: 0;
+      padding-top: 32px;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .view-enter {
+        animation: sceneFadeSlide 0.32s var(--ease-out) forwards;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4134,6 +4174,166 @@
       renderBreadVisual();
       startQuiz();
       initScrollReveals();
+
+      /* ===== РОУТЕР ИЗОЛИРОВАННЫХ РАЗДЕЛОВ ===== */
+      const heroSec = document.getElementById('hero');
+      const chronicleSec = document.getElementById('chronicle-24h');
+      const gallerySec = document.getElementById('gallery-section');
+      const quizSec = document.getElementById('quiz-section');
+
+      const navChronicleLinks = document.querySelectorAll('a[href="#chronicle-24h"]');
+      const navGalleryLinks = document.querySelectorAll('a[href="#gallery-section"]');
+      const navQuizLinks = document.querySelectorAll('a[href="#quiz-section"]');
+      const brandLink = document.querySelector('.brand');
+
+      function setNavActive(viewName) {
+        navChronicleLinks.forEach((a) => {
+          if (a.classList.contains('btn-primary')) return;
+          const active = viewName === 'home';
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        navGalleryLinks.forEach((a) => {
+          const active = viewName === 'gallery';
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        navQuizLinks.forEach((a) => {
+          const active = viewName === 'quiz';
+          a.classList.toggle('is-active', active);
+          if (active) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+      }
+
+      function revealInside(sectionEl) {
+        if (!sectionEl) return;
+        sectionEl.querySelectorAll('.reveal-item').forEach((el) => {
+          el.classList.add('is-visible');
+        });
+      }
+
+      function animateView(el) {
+        if (!el || prefersReducedMotion) return;
+        el.classList.remove('view-enter');
+        void el.offsetWidth;
+        el.classList.add('view-enter');
+      }
+
+      function switchView(viewName, opts) {
+        const options = Object.assign({ scrollTarget: null, hash: '', push: true }, opts || {});
+        closeMobileMenu();
+        closeAudioPopover();
+
+        if (viewName === 'gallery') {
+          if (heroSec) heroSec.classList.add('hidden');
+          if (chronicleSec) chronicleSec.classList.add('hidden');
+          if (quizSec) quizSec.classList.add('hidden');
+          if (gallerySec) {
+            gallerySec.classList.remove('hidden');
+            gallerySec.classList.add('is-isolated');
+            revealInside(gallerySec);
+            animateView(gallerySec);
+          }
+        } else if (viewName === 'quiz') {
+          if (heroSec) heroSec.classList.add('hidden');
+          if (chronicleSec) chronicleSec.classList.add('hidden');
+          if (gallerySec) gallerySec.classList.add('hidden');
+          if (quizSec) {
+            quizSec.classList.remove('hidden');
+            quizSec.classList.add('is-isolated');
+            revealInside(quizSec);
+            animateView(quizSec);
+          }
+        } else {
+          if (gallerySec) {
+            gallerySec.classList.add('hidden');
+            gallerySec.classList.remove('is-isolated');
+          }
+          if (quizSec) {
+            quizSec.classList.add('hidden');
+            quizSec.classList.remove('is-isolated');
+          }
+          if (heroSec) {
+            heroSec.classList.remove('hidden');
+            revealInside(heroSec);
+          }
+          if (chronicleSec) {
+            chronicleSec.classList.remove('hidden');
+            revealInside(chronicleSec);
+          }
+          if (!options.scrollTarget) {
+            animateView(heroSec);
+          }
+        }
+
+        setNavActive(viewName);
+
+        if (options.push && options.hash && history.pushState && window.location.hash !== options.hash) {
+          try {
+            history.pushState(null, '', options.hash);
+          } catch (_) {}
+        }
+
+        if (options.scrollTarget) {
+          options.scrollTarget.scrollIntoView({
+            behavior: prefersReducedMotion ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      if (brandLink) {
+        brandLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('home', { hash: '#hero', push: true });
+        });
+      }
+
+      navChronicleLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('home', { scrollTarget: chronicleSec, hash: '#chronicle-24h', push: true });
+        });
+      });
+
+      navGalleryLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('gallery', { hash: '#gallery-section', push: true });
+        });
+      });
+
+      navQuizLinks.forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('quiz', { hash: '#quiz-section', push: true });
+        });
+      });
+
+      function syncRouteFromHash(pushFlag) {
+        const h = window.location.hash;
+        if (h === '#gallery-section') {
+          switchView('gallery', { push: pushFlag });
+        } else if (h === '#quiz-section') {
+          switchView('quiz', { push: pushFlag });
+        } else if (h === '#chronicle-24h') {
+          switchView('home', { scrollTarget: chronicleSec, push: pushFlag });
+        } else if (/^#scene-([0-6])$/.test(h)) {
+          const idx = Number(h.replace('#scene-', ''));
+          switchView('home', { scrollTarget: chronicleSec, push: false });
+          goToScene(idx, false, false);
+        } else {
+          switchView('home', { push: pushFlag });
+        }
+      }
+
+      window.addEventListener('hashchange', () => syncRouteFromHash(false));
+      syncRouteFromHash(false);
     })();
   </script>
 </body>
