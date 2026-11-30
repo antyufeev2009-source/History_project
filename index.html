@@ -23,6 +23,7 @@
       --crimson-text: #F87171;
       --brass: #C59B27;
       --brass-light: #E0B84C;
+      --ok: #22C55E;
       --border: rgba(255, 255, 255, 0.12);
       --sky-top: rgba(56, 78, 102, 0.32);
       --sky-glow: rgba(197, 155, 39, 0.14);
@@ -89,6 +90,7 @@
       .scene-enter { animation: sceneFadeSlide 0.32s var(--ease-out) forwards; }
     }
 
+    /* ===== ШАПКА ===== */
     .site-header {
       position: sticky;
       top: 0;
@@ -107,11 +109,11 @@
       min-width: 0;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 auto; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1 1 auto; }
     .brand-copy { min-width: 0; overflow: hidden; }
     .brand-mark {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       flex-shrink: 0;
       border-radius: 8px;
       background: var(--crimson);
@@ -120,12 +122,12 @@
       place-items: center;
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 800;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
     }
     .brand-title {
       font-family: "Playfair Display", Georgia, serif;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
@@ -144,43 +146,134 @@
       text-overflow: ellipsis;
     }
 
-    .main-nav { display: none; align-items: center; gap: 20px; font-size: 0.875rem; color: var(--muted); flex-shrink: 0; }
+    .main-nav { display: none; align-items: center; gap: 18px; font-size: 0.875rem; color: var(--muted); flex-shrink: 0; }
     .main-nav a, .main-nav button { padding: 6px 2px; white-space: nowrap; transition: color 0.2s ease; }
     .main-nav a:hover, .main-nav button:hover { color: var(--ivory); }
 
-    .header-tools { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .header-tools { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
 
     .clock-box {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 8px;
+      padding: 6px 8px;
       border-radius: 10px;
       background: var(--panel);
       border: 1px solid var(--border);
     }
-    .clock-svg { width: 26px; height: 26px; flex-shrink: 0; }
-    .clock-time { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.85rem; color: var(--brass); line-height: 1; }
-    .clock-phase { display: none; font-size: 0.75rem; color: var(--muted); max-width: 132px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .clock-svg { display: none; width: 26px; height: 26px; flex-shrink: 0; }
+    .clock-time { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.84rem; color: var(--brass); line-height: 1; }
+    .clock-phase { display: none; font-size: 0.75rem; color: var(--muted); max-width: 128px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    /* ===== БЛОК АУДИО РЯДОМ С «НОРМА ХЛЕБА» ===== */
+    .audio-wrap { position: relative; display: flex; align-items: center; }
+    .audio-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .audio-pill.is-playing {
+      border-color: rgba(197, 155, 39, 0.75);
+      background: rgba(197, 155, 39, 0.12);
+    }
+    .audio-toggle-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: var(--brass-light);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .audio-toggle-btn:hover { background: rgba(255, 255, 255, 0.08); }
+    .audio-toggle-btn:active { transform: translateY(1px); }
+
+    .audio-inline-vol {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding-right: 6px;
+    }
+    .audio-slider {
+      width: 72px;
+      height: 4px;
+      accent-color: var(--brass);
+      cursor: pointer;
+    }
+    .audio-vol-pct {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.72rem;
+      color: var(--muted);
+      min-width: 32px;
+      text-align: right;
+    }
+
+    .audio-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      z-index: 45;
+      width: 256px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(14, 17, 22, 0.98);
+      border: 1px solid rgba(197, 155, 39, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      display: grid;
+      gap: 10px;
+    }
+    .audio-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .audio-track-name {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ivory);
+      line-height: 1.25;
+    }
+    .audio-pop-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .audio-pop-row .audio-slider { flex: 1 1 auto; width: auto; }
+    .audio-status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
 
     .ration-trigger {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
+      padding: 7px 9px;
+      min-height: 38px;
       border-radius: 10px;
       background: rgba(197, 155, 39, 0.14);
       border: 1px solid rgba(197, 155, 39, 0.65);
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .ration-trigger:hover { background: rgba(197, 155, 39, 0.24); }
+    .ration-trigger:active { transform: translateY(1px); }
+    .ration-icon { display: none; flex-shrink: 0; }
     .ration-label { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 0.75rem; color: var(--brass-light); line-height: 1.1; }
     .ration-short { display: inline; }
     .ration-full { display: none; }
 
     .menu-toggle {
       padding: 0 10px;
-      height: 36px;
+      min-height: 38px;
       border-radius: 8px;
       background: var(--panel);
       border: 1px solid var(--border);
@@ -188,23 +281,31 @@
       font-size: 0.75rem;
       font-weight: 700;
       color: var(--ivory);
+      transition: background 0.2s ease, transform 0.15s ease;
     }
+    .menu-toggle:active { transform: translateY(1px); }
 
     .mobile-nav {
       border-top: 1px solid var(--border);
       padding: 10px 0 14px;
       display: grid;
       gap: 4px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
-    .mobile-nav a, .mobile-nav button { text-align: left; padding: 9px 12px; border-radius: 8px; }
+    .mobile-nav a, .mobile-nav button { text-align: left; padding: 10px 12px; border-radius: 8px; min-height: 42px; }
     .mobile-nav a:hover, .mobile-nav button:hover { background: var(--panel); color: var(--ivory); }
 
+    @media (min-width: 420px) {
+      .ration-icon { display: block; }
+    }
     @media (min-width: 480px) {
+      .brand { gap: 10px; }
+      .brand-mark { width: 36px; height: 36px; font-size: 1.15rem; }
       .brand-title-short { display: none; }
       .brand-title-full { display: inline; }
       .header-tools { gap: 8px; }
+      .clock-svg { display: block; }
       .clock-box { padding: 6px 10px; gap: 8px; }
       .ration-trigger { padding: 7px 12px; gap: 8px; }
     }
@@ -220,12 +321,17 @@
       .main-nav { display: flex; }
       .menu-toggle, .mobile-nav { display: none !important; }
     }
-    @media (min-width: 1220px) {
+    @media (min-width: 1200px) {
+      .audio-inline-vol { display: flex; }
+      .audio-popover { display: none !important; }
+    }
+    @media (min-width: 1260px) {
       .clock-phase { display: block; }
     }
 
     main { position: relative; z-index: 1; }
 
+    /* ===== HERO ===== */
     .hero { padding: 36px 0 48px; border-bottom: 1px solid var(--border); }
     .hero-grid { display: grid; gap: 32px; align-items: center; }
     @media (min-width: 1024px) {
@@ -280,41 +386,37 @@
       max-width: 62ch;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 36px;
+      min-width: 280px;
+      border-radius: 12px;
       background: var(--crimson);
-      border: 1px solid rgba(197, 155, 39, 0.55);
+      border: 1px solid rgba(197, 155, 39, 0.65);
       color: var(--ivory);
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.82rem;
+      font-size: 0.94rem;
       font-weight: 700;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      transition: background 0.2s ease;
+      box-shadow: 0 10px 26px rgba(185, 28, 28, 0.34);
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
     }
-    .btn-primary:hover { background: var(--crimson-hover); }
+    .btn-primary:hover { background: var(--crimson-hover); box-shadow: 0 12px 30px rgba(185, 28, 28, 0.48); }
+    .btn-primary:active { transform: translateY(1px); }
 
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      color: var(--ivory);
-      font-size: 0.875rem;
-      transition: background 0.2s ease, border-color 0.2s ease;
+    @media (max-width: 479px) {
+      .btn-primary { width: 100%; min-width: 0; }
     }
-    .btn-secondary:hover { background: var(--panel-alt); border-color: rgba(197, 155, 39, 0.5); }
 
     .btn-sm {
-      padding: 8px 14px;
+      padding: 9px 14px;
+      min-height: 40px;
       border-radius: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.75rem;
@@ -322,13 +424,15 @@
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--ivory);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
     .btn-sm:hover { background: var(--panel-alt); border-color: rgba(197, 155, 39, 0.5); }
+    .btn-sm:active { transform: translateY(1px); }
     .btn-sm:disabled { opacity: 0.4; pointer-events: none; }
 
     .btn-sm-accent {
-      padding: 8px 16px;
+      padding: 9px 16px;
+      min-height: 40px;
       border-radius: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.75rem;
@@ -336,10 +440,15 @@
       background: var(--crimson);
       border: 1px solid rgba(197, 155, 39, 0.45);
       color: var(--ivory);
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease;
     }
     .btn-sm-accent:hover { background: var(--crimson-hover); }
+    .btn-sm-accent:active { transform: translateY(1px); }
     .btn-sm-accent:disabled { opacity: 0.4; pointer-events: none; }
+
+    @media (min-width: 640px) {
+      .btn-sm, .btn-sm-accent { min-height: 36px; padding: 8px 14px; }
+    }
 
     .photo-frame {
       background: #141820;
@@ -375,7 +484,7 @@
       right: 10px;
       bottom: 10px;
       z-index: 5;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       background: rgba(14, 17, 22, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -452,8 +561,8 @@
 
     .section-block { padding: 48px 0; }
     .section-bordered { border-top: 1px solid var(--border); }
-    .section-tinted { background: rgba(21, 26, 34, 0.52); }
 
+    /* ===== ТАЙМЛАЙН И СЦЕНЫ ===== */
     .timeline-bar {
       background: rgba(21, 26, 34, 0.96);
       border: 1px solid rgba(197, 155, 39, 0.45);
@@ -520,7 +629,9 @@
       text-align: center;
       padding: 4px;
       border-radius: 8px;
+      transition: transform 0.15s ease;
     }
+    .tl-node:active { transform: translateY(1px); }
     .tl-dot {
       width: 32px;
       height: 32px;
@@ -673,6 +784,7 @@
     }
     .scene-foot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
+    /* ===== СЛАЙДЕР МАСКИРОВКИ ===== */
     .compare-box {
       background: var(--bg);
       border: 1px solid rgba(197, 155, 39, 0.42);
@@ -752,6 +864,7 @@
     .compare-range-row input { flex: 1 1 120px; min-width: 0; max-width: 180px; accent-color: var(--brass); cursor: pointer; }
     .compare-note { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.82rem; color: rgba(245, 242, 235, 0.82); margin-top: 10px; }
 
+    /* ===== МПВО ===== */
     .mpvo-box {
       background: var(--bg);
       border: 1px solid rgba(197, 155, 39, 0.42);
@@ -761,7 +874,8 @@
     }
     .mpvo-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 12px 0; }
     .mpvo-btn {
-      padding: 8px 6px;
+      padding: 9px 6px;
+      min-height: 40px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--panel);
@@ -769,6 +883,7 @@
       font-size: 0.75rem;
       color: var(--muted);
       text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
     .mpvo-btn.is-active {
       border-color: var(--brass);
@@ -787,6 +902,7 @@
     }
     .mpvo-label { color: var(--brass); font-family: "JetBrains Mono", monospace; }
 
+    /* ===== ОБЩИЕ ЗАГОЛОВКИ СЕКЦИЙ ===== */
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -803,6 +919,7 @@
     }
     .section-desc { color: var(--muted); font-size: 0.95rem; margin-top: 6px; max-width: 65ch; }
 
+    /* ===== ТАКТИЧЕСКАЯ СХЕМА ===== */
     .years-panel {
       padding: 16px;
       border-radius: 12px;
@@ -827,8 +944,7 @@
       .svg-scroll { -webkit-mask-image: none; mask-image: none; }
     }
     .svg-scroll-inner { min-width: 760px; }
-    #tactical-svg-canvas { width: 100%; height: auto; max-height: 500px; margin: 0 auto; transition: max-height 0.35s ease; }
-    #tactical-svg-canvas.is-expanded { max-height: 640px; }
+    #tactical-svg-canvas { width: 100%; height: auto; max-height: 500px; margin: 0 auto; }
     .svg-layer { transition: opacity 0.3s ease; }
 
     .map-point-group { cursor: pointer; }
@@ -907,9 +1023,11 @@
     .dossier-desc { font-size: 0.92rem; line-height: 1.6; max-width: 65ch; }
     .dossier-caption { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.8rem; background: rgba(28, 25, 23, 0.06); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(28, 25, 23, 0.14); }
 
+    /* ===== ГАЛЕРЕЯ ===== */
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       padding: 8px 14px;
+      min-height: 40px;
       border-radius: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.78rem;
@@ -918,6 +1036,7 @@
       border: 1px solid var(--border);
       transition: all 0.2s ease;
     }
+    @media (min-width: 640px) { .filter-btn { min-height: 36px; } }
     .filter-btn:hover { color: var(--ivory); border-color: rgba(197, 155, 39, 0.5); }
     .filter-btn.is-active { background: var(--crimson); color: var(--ivory); border-color: var(--crimson); font-weight: 700; }
 
@@ -959,7 +1078,8 @@
     .gal-cap { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
     .gal-toggle {
       width: 100%;
-      padding: 8px 12px;
+      padding: 9px 12px;
+      min-height: 40px;
       border-radius: 8px;
       display: flex;
       align-items: center;
@@ -1024,7 +1144,7 @@
     .newsprint-copy { font-family: "PT Serif", Georgia, serif; font-size: 0.84rem; line-height: 1.48; color: rgba(26, 24, 21, 0.9); }
     .newsprint-open-btn {
       align-self: flex-start;
-      padding: 5px 10px;
+      padding: 6px 10px;
       border-radius: 6px;
       background: #1A1815;
       color: #EFE7D6;
@@ -1034,36 +1154,155 @@
     }
     .newsprint-open-btn:hover { background: var(--crimson); }
 
-    .sources-grid { display: grid; gap: 12px; }
-    .source-card {
+    /* ===== ВИКТОРИНА-ОПРОСНИК ===== */
+    .quiz-card {
+      background: rgba(21, 26, 34, 0.94);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      display: grid;
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .quiz-card { padding: 32px; } }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .quiz-progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .quiz-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--crimson), var(--brass));
+      transition: width 0.35s var(--ease-out);
+    }
+    .quiz-question {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.22rem, 2.4vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .quiz-options {
+      display: grid;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .quiz-options { grid-template-columns: repeat(2, 1fr); }
+    }
+    .quiz-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+      padding: 14px 16px;
+      min-height: 54px;
+      border-radius: 12px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px 18px;
-      display: grid;
-      gap: 8px;
-      transition: border-color 0.2s ease;
+      color: var(--ivory);
+      font-size: 0.94rem;
+      line-height: 1.45;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease, opacity 0.2s ease;
     }
-    .source-card:hover { border-color: rgba(197, 155, 39, 0.5); }
-    .source-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .source-badge {
-      padding: 3px 9px;
-      border-radius: 4px;
+    .quiz-opt:hover:not(:disabled) { border-color: rgba(197, 155, 39, 0.65); background: var(--panel-alt); }
+    .quiz-opt:active:not(:disabled) { transform: translateY(1px); }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-opt-letter {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
       font-family: "JetBrains Mono", monospace;
-      font-size: 0.75rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      text-transform: uppercase;
-      background: rgba(197, 155, 39, 0.16);
-      border: 1px solid rgba(197, 155, 39, 0.45);
+      background: var(--panel-alt);
+      border: 1px solid var(--border);
       color: var(--brass-light);
     }
-    .source-badge.is-authority { background: rgba(185, 28, 28, 0.24); border-color: rgba(185, 28, 28, 0.65); color: var(--ivory); }
-    .source-gost { font-size: 0.92rem; line-height: 1.58; color: rgba(245, 242, 235, 0.94); }
-    .source-note { font-size: 0.82rem; color: var(--muted); line-height: 1.48; }
-    .source-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .source-link { font-family: "JetBrains Mono", monospace; font-size: 0.76rem; color: var(--brass-light); text-decoration: underline; text-underline-offset: 3px; }
-    .source-link:hover { color: var(--ivory); }
+    .quiz-opt.is-correct {
+      border-color: var(--ok);
+      background: rgba(34, 197, 94, 0.16);
+      color: #DCFCE7;
+    }
+    .quiz-opt.is-correct .quiz-opt-letter {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: var(--bg);
+    }
+    .quiz-opt.is-wrong {
+      border-color: var(--crimson);
+      background: rgba(185, 28, 28, 0.24);
+      color: #FECACA;
+    }
+    .quiz-opt.is-wrong .quiz-opt-letter {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: var(--ivory);
+    }
+    .quiz-opt.is-dimmed { opacity: 0.5; }
 
+    .quiz-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .quiz-result-box {
+      display: grid;
+      gap: 18px;
+      text-align: center;
+      padding: 12px 0;
+      justify-items: center;
+    }
+    .quiz-pct {
+      font-family: "JetBrains Mono", monospace;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--brass-light);
+    }
+    .quiz-score-bar {
+      width: 100%;
+      max-width: 420px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .quiz-score-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--crimson), var(--brass-light));
+      transition: width 0.5s var(--ease-out);
+    }
+    .quiz-verdict {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+    .quiz-summary-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+      max-width: 54ch;
+    }
+
+    /* ===== ПОДВАЛ ===== */
     .site-footer {
       border-top: 1px solid var(--border);
       background: var(--bg);
@@ -1080,6 +1319,7 @@
     .footer-author strong { color: var(--ivory); }
     .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
+    /* ===== МОДАЛЬНЫЕ ОКНА ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1100,7 +1340,7 @@
       background: var(--panel);
       border: 1px solid rgba(197, 155, 39, 0.55);
       border-radius: 16px;
-      overflow: hidden;
+      overflow: clip;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
     }
     .modal-card.wide { max-width: 1020px; }
@@ -1116,11 +1356,13 @@
       padding: 14px 20px;
       background: rgba(14, 17, 22, 0.98);
       border-bottom: 1px solid var(--border);
+      border-radius: 16px 16px 0 0;
     }
     .modal-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
     .modal-title.sub { font-size: 1.05rem; }
     .modal-body { padding: 20px; display: grid; gap: 18px; }
 
+    /* ===== КОНСТРУКТОР ХЛЕБА ===== */
     .bread-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1134,7 +1376,8 @@
     }
     .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
     .era-btn {
-      padding: 7px 12px;
+      padding: 8px 12px;
+      min-height: 36px;
       border-radius: 8px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.75rem;
@@ -1145,7 +1388,8 @@
     .era-btn.is-active { background: var(--brass); color: var(--bg); border-color: var(--brass); font-weight: 700; }
 
     .days-btn {
-      padding: 6px 12px;
+      padding: 7px 12px;
+      min-height: 36px;
       border-radius: 6px;
       font-family: "JetBrains Mono", monospace;
       font-size: 0.75rem;
@@ -1154,8 +1398,9 @@
     .days-btn.is-active { background: var(--crimson); color: var(--ivory); font-weight: 700; }
 
     .bread-cats { display: grid; grid-template-columns: 1fr; gap: 10px; }
-    @media (min-width: 640px) { .bread-cats { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .bread-cats { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 640px) {
+      .bread-cats { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); }
+    }
 
     .bread-cat-btn {
       padding: 12px;
@@ -1217,6 +1462,7 @@
     .bread-slice-group { transition: opacity 0.25s ease, transform 0.25s ease; }
     .bread-slice-cut { opacity: 0.14; transform: translateY(-6px); }
 
+    /* ===== ЛАЙТБОКС ===== */
     .lb-media { background: #000; display: flex; justify-content: center; padding: 14px; max-height: 70vh; overflow-y: auto; }
     .lb-media img { max-height: 64vh; width: auto; object-fit: contain; border-radius: 4px; }
     .lb-press-sheet {
@@ -1262,6 +1508,7 @@
 </head>
 <body>
   <div id="ambient-atmosphere" aria-hidden="true"></div>
+  <audio id="bg-music" src="assets/audio/moscow_theme.mp3" preload="metadata" loop></audio>
 
   <header id="site-header" class="site-header">
     <div class="container">
@@ -1281,7 +1528,7 @@
           <a href="#chronicle-24h">Хроника суток</a>
           <button type="button" data-open-map>Схема обороны</button>
           <a href="#gallery-section">Галерея</a>
-          <button type="button" data-open-sources>Источники (ГОСТ)</button>
+          <a href="#quiz-section">Викторина</a>
         </nav>
 
         <div class="header-tools">
@@ -1298,8 +1545,44 @@
             </div>
           </div>
 
+          <div class="audio-wrap">
+            <div id="audio-pill" class="audio-pill">
+              <button id="audio-main-btn" type="button" class="audio-toggle-btn" aria-label="Музыкальное сопровождение: воспроизвести или настроить громкость" aria-pressed="false" title="Марш защитников Москвы (1941 г.)">
+                <svg id="audio-icon-play" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" />
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                </svg>
+                <svg id="audio-icon-pause" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <rect x="6" y="5" width="4" height="14" rx="1" />
+                  <rect x="14" y="5" width="4" height="14" rx="1" />
+                </svg>
+              </button>
+              <div class="audio-inline-vol">
+                <input id="audio-vol-desktop" class="audio-slider" type="range" min="0" max="100" value="30" aria-label="Громкость музыки" />
+                <span id="audio-pct-desktop" class="audio-vol-pct">30%</span>
+              </div>
+            </div>
+
+            <div id="audio-popover" class="audio-popover hidden" role="region" aria-label="Управление звуком">
+              <div class="audio-pop-head">
+                <div>
+                  <div class="kicker">Звук • 1941 г.</div>
+                  <div class="audio-track-name">Марш защитников Москвы</div>
+                </div>
+                <button id="audio-pop-toggle" type="button" class="btn-sm-accent">Включить</button>
+              </div>
+              <div class="audio-pop-row">
+                <span class="audio-status">Громкость</span>
+                <input id="audio-vol-mobile" class="audio-slider" type="range" min="0" max="100" value="30" aria-label="Громкость музыки" />
+                <span id="audio-pct-mobile" class="audio-vol-pct">30%</span>
+              </div>
+              <div id="audio-status-msg" class="audio-status">Инструментальное сопровождение</div>
+            </div>
+          </div>
+
           <button id="open-bread-btn" type="button" class="ration-trigger" data-open-bread>
-            <svg viewBox="0 0 28 20" width="20" height="15" fill="#C59B27" aria-hidden="true">
+            <svg class="ration-icon" viewBox="0 0 28 20" width="20" height="15" fill="#C59B27" aria-hidden="true">
               <path d="M3 10C3 5.5 7.5 3 14 3C20.5 3 25 5.5 25 10V15C25 16.66 23.66 18 22 18H6C4.34 18 3 16.66 3 15V10Z" />
               <path d="M8 7.5L10.5 11.5M14 7L16.5 11.5M19.5 7.5L21.5 11" stroke="#0E1116" stroke-width="1.5" stroke-linecap="round" />
             </svg>
@@ -1319,7 +1602,7 @@
         <a href="#chronicle-24h">Хроника суток</a>
         <button type="button" data-open-map>Схема обороны Москвы</button>
         <a href="#gallery-section">Галерея и печать</a>
-        <button type="button" data-open-sources>Архив и источники (ГОСТ)</button>
+        <a href="#quiz-section">Викторина-опросник</a>
       </nav>
     </div>
   </header>
@@ -1340,8 +1623,6 @@
             </p>
             <div class="hero-actions">
               <a href="#chronicle-24h" class="btn-primary">Начать хронику ↓</a>
-              <button type="button" class="btn-secondary" data-open-map>Схема обороны</button>
-              <a href="#gallery-section" class="btn-secondary">Галерея и печать</a>
             </div>
           </div>
 
@@ -2004,6 +2285,58 @@
         <div id="gallery-grid" class="gallery-grid"></div>
       </div>
     </section>
+
+    <section id="quiz-section" class="section-block section-bordered scroll-anchor">
+      <div class="container">
+        <div class="section-header reveal-item">
+          <div>
+            <div class="kicker">Проверка знаний по материалам хроники</div>
+            <h2 class="section-title">Викторина-опросник</h2>
+            <p class="section-desc">
+              8 вопросов по повседневной жизни, тылу и обороне Москвы 1941–1942 гг. Порядок вопросов и вариантов ответа перемешивается случайным образом при каждом прохождении.
+            </p>
+          </div>
+        </div>
+
+        <div class="quiz-card reveal-item">
+          <div id="quiz-active-view" class="stack">
+            <div class="quiz-top">
+              <span id="quiz-step-label" class="kicker">Вопрос 1 из 8</span>
+              <span id="quiz-score-live" class="scene-stat-pill">Верных ответов: 0</span>
+            </div>
+
+            <div class="quiz-progress-track" aria-hidden="true">
+              <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+            </div>
+
+            <h3 id="quiz-question-text" class="quiz-question" aria-live="polite"></h3>
+
+            <div id="quiz-options-grid" class="quiz-options" role="group" aria-label="Варианты ответа"></div>
+
+            <div id="quiz-feedback" class="archival-sheet brass-edge compact hidden" aria-live="polite">
+              <div id="quiz-feedback-label" class="sheet-label tight">Историческая справка</div>
+              <p id="quiz-feedback-text"></p>
+            </div>
+
+            <div class="quiz-foot">
+              <span id="quiz-hint-meta" class="scene-meta">Выберите один вариант ответа</span>
+              <button id="quiz-next-btn" type="button" class="btn-sm-accent hidden">Следующий вопрос →</button>
+            </div>
+          </div>
+
+          <div id="quiz-result-view" class="quiz-result-box hidden" aria-live="polite">
+            <div class="kicker">Итоги викторины</div>
+            <div id="quiz-final-pct" class="quiz-pct">0%</div>
+            <div class="quiz-score-bar" aria-hidden="true">
+              <div id="quiz-score-fill" class="quiz-score-fill"></div>
+            </div>
+            <div id="quiz-final-verdict" class="quiz-verdict"></div>
+            <p id="quiz-final-summary" class="quiz-summary-text"></p>
+            <button id="quiz-restart-btn" type="button" class="btn-primary">Пройти заново</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -2019,8 +2352,8 @@
             <div>2 курс, группа 825, специальность «Информационные системы и программирование» (ИСиП)</div>
           </div>
           <div class="footer-actions">
-            <button type="button" class="btn-secondary" data-open-sources>Архив и источники (ГОСТ) →</button>
             <button type="button" class="btn-sm" data-open-map>Схема обороны</button>
+            <a href="#quiz-section" class="btn-sm">Викторина</a>
           </div>
         </div>
       </div>
@@ -2291,122 +2624,6 @@
     </div>
   </div>
 
-  <div id="sources-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sources-modal-title" tabindex="-1">
-    <div class="modal-card wide">
-      <div class="modal-head">
-        <div>
-          <div class="kicker">Библиография и электронные архивы • ГОСТ Р 7.0.100–2018</div>
-          <h3 id="sources-modal-title" class="modal-title">Архив и источники проекта</h3>
-        </div>
-        <button id="sources-close-btn" type="button" class="btn-sm-accent">Закрыть</button>
-      </div>
-
-      <div class="modal-body">
-        <div class="filter-row" role="group" aria-label="Фильтр источников">
-          <button type="button" class="filter-btn src-filter-btn is-active" data-src-filter="all" aria-pressed="true">Все источники</button>
-          <button type="button" class="filter-btn src-filter-btn" data-src-filter="print" aria-pressed="false">Печатные издания</button>
-          <button type="button" class="filter-btn src-filter-btn" data-src-filter="press" aria-pressed="false">Периодика 1942 г.</button>
-          <button type="button" class="filter-btn src-filter-btn" data-src-filter="digital" aria-pressed="false">Электронные архивы</button>
-        </div>
-
-        <div id="sources-grid" class="sources-grid">
-          <article class="source-card" data-src-cat="print">
-            <div class="source-top">
-              <span class="source-badge is-authority">Авторитет+ • Печатное издание</span>
-              <span class="scene-meta">ГОСТ Р 7.0.100–2018</span>
-            </div>
-            <p class="source-gost">
-              <strong>История России. 10 класс</strong> : учебник для общеобразовательных организаций : в 3 ч. Ч. 2 / М. М. Горинов, А. А. Данилов, М. Ю. Моруков [и др.] ; под ред. А. В. Торкунова. — Москва : Просвещение, 2016. — 176 с. — ISBN 978-5-09-037952-6.
-            </p>
-            <p class="source-note">Опорная хронология битвы за Москву (с. 16–22): операция «Тайфун», эвакуация 2,2 млн жителей, 600 тыс. строителей рубежей, 16 дивизий ополчения, парад 7 ноября и контрнаступление 5–6 декабря 1941 г.</p>
-          </article>
-
-          <article class="source-card" data-src-cat="print">
-            <div class="source-top">
-              <span class="source-badge">Сборник архивных документов</span>
-              <span class="scene-meta">Печатное издание</span>
-            </div>
-            <p class="source-gost">
-              <strong>Москва прифронтовая. 1941–1942</strong> : архивные документы и материалы / Моск. гор. об-ние архивов ; сост. М. М. Горинов, В. Н. Пархачев, А. Н. Пономарев. — Москва : Изд-во об-ния «Мосгорархив» : АО «Московские учебники», 2001. — 664 с. — ISBN 5-7228-0092-9.
-            </p>
-            <p class="source-note">Дневники П. Н. Миллера и А. Г. Дрейцер (ст. м. «Сокол»), документы Особого сектора МК ВКП(б), сведения о топливном кризисе, карточках на соль и спички, спасении детей в Боткинской больнице.</p>
-          </article>
-
-          <article class="source-card" data-src-cat="print">
-            <div class="source-top">
-              <span class="source-badge">Архивная хроника</span>
-              <span class="scene-meta">Печатное издание</span>
-            </div>
-            <p class="source-gost">
-              <strong>1941–1945 : хроника жизни Москвы</strong> / Правительство Москвы, Комплекс соц. развития Москвы, Главное архивное управление города Москвы. — Москва, 2020. — 1313 с.
-            </p>
-            <p class="source-note">Приказы о светомаскировке, дежурствах МПВО (7.07.1941), метро-бомбоубежище (21.09.1941), заменах хлеба (26.09.1941), дневник М. И. Раткина, постановление ГКО от 8.04.1942.</p>
-          </article>
-
-          <article class="source-card" data-src-cat="print">
-            <div class="source-top">
-              <span class="source-badge">Материалы вуза</span>
-              <span class="scene-meta">Документальный свод</span>
-            </div>
-            <p class="source-gost">
-              <strong>Битва за Москву. МВТУ им. Н. Э. Баумана в дни обороны Москвы</strong> : сборник документальных и учебно-методических материалов / МГТУ им. Н. Э. Баумана. — Москва.
-            </p>
-            <p class="source-note">Воспоминания В. П. Пронина, студента О. Жгутова, проф. Н. Н. Рубцова, рекорд П. Лукашенко на строительстве рубежей, данные о 5 секторах обороны Москвы (приказ от 4.08.1941).</p>
-          </article>
-
-          <article class="source-card" data-src-cat="press">
-            <div class="source-top">
-              <span class="source-badge">Периодика 1942 г.</span>
-              <span class="scene-meta">Первоисточник</span>
-            </div>
-            <p class="source-gost">
-              <strong>Вечерняя Москва</strong> : газета Московского городского комитета ВКП(б) и Моссовета. — 1942. — 2 февр. (№ 26 (5467)). — 4 с.
-            </p>
-            <p class="source-note">Репортажи с. 1–2: трудовая вахта молодёжных бригад (С. Шаронов), учения МПВО в доме № 14 по Неглинной, начало лекций в МГУ и Тимирязевской академии, мастерская 484-й школы (В. Арефьев), контроль отпуска хлеба.</p>
-          </article>
-
-          <article class="source-card" data-src-cat="digital">
-            <div class="source-top">
-              <span class="source-badge">Электронный архив</span>
-              <span class="scene-meta">mos.ru • Главархив</span>
-            </div>
-            <p class="source-gost">
-              <strong>Битва за Москву</strong> : специальный проект [Электронный ресурс] // Официальный портал Мэра и Правительства Москвы ; <strong>Виртуальный музей Главархива Москвы «Москва — с заботой об истории»</strong> [Электронный ресурс].
-            </p>
-            <div class="source-links">
-              <a class="source-link" href="https://www.mos.ru/city/projects/bitva/" target="_blank" rel="noopener noreferrer">Спецпроект mos.ru/city/projects/bitva ↗</a>
-              <a class="source-link" href="https://vov.mos.ru/collections/moscow-defense" target="_blank" rel="noopener noreferrer">Коллекция «Оборона Москвы» (vov.mos.ru) ↗</a>
-            </div>
-          </article>
-
-          <article class="source-card" data-src-cat="digital">
-            <div class="source-top">
-              <span class="source-badge">Фотофонды</span>
-              <span class="scene-meta">Wikimedia Commons</span>
-            </div>
-            <p class="source-gost">
-              <strong>Фотохроника РИА Новости и Главного архивного управления города Москвы (1941–1942 гг.)</strong> [Электронный ресурс] // Викисклад (Wikimedia Commons). Прямые ссылки на оцифрованные снимки экспозиции:
-            </p>
-            <div class="source-links">
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_43140_Barrage_balloon_above_the_Pushkin_monument.jpg" target="_blank" rel="noopener noreferrer">Аэростат (№ 43140) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Masking_of_Bolshoi_Theatre_01.jpg" target="_blank" rel="noopener noreferrer">Большой театр I ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_42402_Protective_camouflage_on_the_building_of_the_Bolshoi_Theater..jpg" target="_blank" rel="noopener noreferrer">Большой театр II (№ 42402) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Protivotankovy_yozh_01_1941.jpg" target="_blank" rel="noopener noreferrer">Ежи (1941) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:Moscow_womens_on_ammunition_factory.jpg" target="_blank" rel="noopener noreferrer">Завод боеприпасов ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_611691_Manufacturing_airbombs_at_Moscow_plant.jpg" target="_blank" rel="noopener noreferrer">Авиабомбы (№ 611691) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_789_People_digging_trenches.jpg" target="_blank" rel="noopener noreferrer">Рвы (№ 789) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_133590_Sanitary_detachment_in_the_Moscow_street,_1941.jpg" target="_blank" rel="noopener noreferrer">Сандружина (№ 133590) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_14_Anti-aircraft_gunners_defending_Moscow.jpg" target="_blank" rel="noopener noreferrer">Зенитчики (№ 14) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_42399_Combat_duty_team_extinguishing_German_incendiary_air_bombs..jpg" target="_blank" rel="noopener noreferrer">МПВО (№ 42399) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:RIAN_archive_669659_Soviet_troops_head_to_front_lines_after_1941_Red_Square_parade.jpg" target="_blank" rel="noopener noreferrer">Парад 7.11.1941 (№ 669659) ↗</a>
-              <a class="source-link" href="https://commons.wikimedia.org/wiki/File:End_of_Battle_of_Moscow_by_mos.ru_01.jpg" target="_blank" rel="noopener noreferrer">Контрнаступление ↗</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <div id="photo-lightbox" class="modal-backdrop is-lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="lb-caption" tabindex="-1">
     <div class="modal-card wide">
       <div class="modal-head">
@@ -2450,8 +2667,129 @@
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.textContent = 'Меню';
       }
+
+      /* ===== МУЗЫКАЛЬНОЕ СОПРОВОЖДЕНИЕ И ПОЛЗУНОК ГРОМКОСТИ ===== */
+      const bgMusic = document.getElementById('bg-music');
+      const audioPill = document.getElementById('audio-pill');
+      const audioMainBtn = document.getElementById('audio-main-btn');
+      const audioIconPlay = document.getElementById('audio-icon-play');
+      const audioIconPause = document.getElementById('audio-icon-pause');
+      const audioVolDesktop = document.getElementById('audio-vol-desktop');
+      const audioPctDesktop = document.getElementById('audio-pct-desktop');
+      const audioPopover = document.getElementById('audio-popover');
+      const audioPopToggle = document.getElementById('audio-pop-toggle');
+      const audioVolMobile = document.getElementById('audio-vol-mobile');
+      const audioPctMobile = document.getElementById('audio-pct-mobile');
+      const audioStatusMsg = document.getElementById('audio-status-msg');
+
+      let audioCtx = null;
+      let gainNode = null;
+      let currentVolume = 0.3;
+      let audioBroken = false;
+
+      function closeAudioPopover() {
+        if (audioPopover) audioPopover.classList.add('hidden');
+      }
+
+      function initWebAudioGain() {
+        if (gainNode || !bgMusic || window.location.protocol === 'file:') return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {
+          audioCtx = new Ctx();
+          const source = audioCtx.createMediaElementSource(bgMusic);
+          gainNode = audioCtx.createGain();
+          gainNode.gain.value = currentVolume;
+          source.connect(gainNode);
+          gainNode.connect(audioCtx.destination);
+        } catch (_) {
+          audioCtx = null;
+          gainNode = null;
+        }
+      }
+
+      function applyVolume(pct) {
+        const clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+        currentVolume = clamped / 100;
+        if (audioVolDesktop) audioVolDesktop.value = String(clamped);
+        if (audioPctDesktop) audioPctDesktop.textContent = clamped + '%';
+        if (audioVolMobile) audioVolMobile.value = String(clamped);
+        if (audioPctMobile) audioPctMobile.textContent = clamped + '%';
+
+        if (gainNode && audioCtx) {
+          gainNode.gain.setValueAtTime(currentVolume, audioCtx.currentTime);
+        }
+        if (bgMusic) {
+          bgMusic.volume = currentVolume;
+          bgMusic.muted = clamped === 0;
+        }
+      }
+
+      function syncAudioUI(playing) {
+        if (audioPill) audioPill.classList.toggle('is-playing', playing);
+        if (audioMainBtn) audioMainBtn.setAttribute('aria-pressed', String(playing));
+        if (audioIconPlay) audioIconPlay.classList.toggle('hidden', playing);
+        if (audioIconPause) audioIconPause.classList.toggle('hidden', !playing);
+        if (audioPopToggle) audioPopToggle.textContent = playing ? 'Пауза' : 'Включить';
+        if (audioStatusMsg && !audioBroken) {
+          audioStatusMsg.textContent = playing ? 'Звучит: Марш защитников Москвы' : 'Инструментальное сопровождение';
+        }
+      }
+
+      function togglePlayback() {
+        if (!bgMusic || audioBroken) return;
+        if (bgMusic.paused) {
+          initWebAudioGain();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          applyVolume(currentVolume * 100);
+          bgMusic.play()
+            .then(() => syncAudioUI(true))
+            .catch(() => {
+              if (audioStatusMsg) audioStatusMsg.textContent = 'Нажмите ещё раз для запуска звука';
+            });
+        } else {
+          bgMusic.pause();
+          syncAudioUI(false);
+        }
+      }
+
+      if (bgMusic) {
+        applyVolume(30);
+        bgMusic.addEventListener('error', () => {
+          audioBroken = true;
+          syncAudioUI(false);
+          if (audioStatusMsg) audioStatusMsg.textContent = 'Файл assets/audio/moscow_theme.mp3 не найден';
+        });
+      }
+
+      if (audioMainBtn) {
+        audioMainBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (window.innerWidth >= 1200) {
+            togglePlayback();
+          } else if (audioPopover) {
+            closeMobileMenu();
+            audioPopover.classList.toggle('hidden');
+          }
+        });
+      }
+
+      if (audioPopToggle) audioPopToggle.addEventListener('click', togglePlayback);
+      if (audioVolDesktop) audioVolDesktop.addEventListener('input', () => applyVolume(audioVolDesktop.value));
+      if (audioVolMobile) audioVolMobile.addEventListener('input', () => applyVolume(audioVolMobile.value));
+
+      document.addEventListener('click', (e) => {
+        if (audioPopover && !audioPopover.classList.contains('hidden')) {
+          const wrap = audioPill ? audioPill.parentElement : null;
+          if (wrap && !wrap.contains(e.target)) closeAudioPopover();
+        }
+      });
+
       if (mobileToggle && mobilePanel) {
         mobileToggle.addEventListener('click', () => {
+          closeAudioPopover();
           const opening = mobilePanel.classList.contains('hidden');
           mobilePanel.classList.toggle('hidden', !opening);
           mobileToggle.setAttribute('aria-expanded', String(opening));
@@ -2462,8 +2800,10 @@
         });
       }
 
+      /* ===== ЗАЩИТА ОТ ОШИБОК ЗАГРУЗКИ ФОТО ===== */
       function handleImgError(imgEl) {
         if (!imgEl || !imgEl.getAttribute('src') || imgEl.dataset.fallbackApplied === 'true') return;
+        if (imgEl.closest('#masking-compare-stage')) return;
         imgEl.dataset.fallbackApplied = 'true';
         const parent = imgEl.parentElement;
         if (!parent) return;
@@ -2493,6 +2833,10 @@
       document.addEventListener('error', (event) => {
         if (event.target instanceof HTMLImageElement) handleImgError(event.target);
       }, true);
+
+      document.querySelectorAll('img').forEach((img) => {
+        if (img.complete && img.naturalWidth === 0) handleImgError(img);
+      });
 
       /* ===== ОДНОРАЗОВОЕ ПОЯВЛЕНИЕ БЛОКОВ + СЧЁТЧИК KPI ===== */
       function animateCounter(el) {
@@ -2560,6 +2904,7 @@
       function openModal(modal) {
         if (!modal || modalStack.some((m) => m.modal === modal)) return;
         closeMobileMenu();
+        closeAudioPopover();
         const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         if (modalStack.length === 0) {
           prevOverflow = document.documentElement.style.overflow;
@@ -2772,7 +3117,9 @@
         nextBtn.disabled = index === scenes.length - 1;
 
         if (updateHash && history.replaceState) {
-          history.replaceState(null, '', '#scene-' + index);
+          try {
+            history.replaceState(null, '', '#scene-' + index);
+          } catch (_) {}
         }
 
         if (activeNode && tlScroll) {
@@ -2989,36 +3336,6 @@
       });
       tmapPhoto.addEventListener('click', () => openLightboxFromImg(tmapPhoto, false));
       tmapZoom.addEventListener('click', () => openLightboxFromImg(tmapPhoto, false));
-
-      /* ===== МОДАЛКА: АРХИВ И ИСТОЧНИКИ (ГОСТ) ===== */
-      const sourcesModal = document.getElementById('sources-modal');
-      const srcFilterBtns = document.querySelectorAll('.src-filter-btn');
-      const srcCards = Array.from(document.querySelectorAll('#sources-grid .source-card'));
-
-      const allSrcBtn = document.querySelector('.src-filter-btn[data-src-filter="all"]');
-      if (allSrcBtn) allSrcBtn.textContent = 'Все источники (' + srcCards.length + ')';
-
-      document.querySelectorAll('[data-open-sources]').forEach((btn) => {
-        btn.addEventListener('click', () => openModal(sourcesModal));
-      });
-      document.getElementById('sources-close-btn').addEventListener('click', () => closeModal(sourcesModal));
-      sourcesModal.addEventListener('click', (e) => {
-        if (e.target === sourcesModal) closeModal(sourcesModal);
-      });
-
-      srcFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const filter = btn.dataset.srcFilter;
-          srcCards.forEach((card) => {
-            card.classList.toggle('hidden', filter !== 'all' && card.dataset.srcCat !== filter);
-          });
-          srcFilterBtns.forEach((b) => {
-            const active = b === btn;
-            b.classList.toggle('is-active', active);
-            b.setAttribute('aria-pressed', String(active));
-          });
-        });
-      });
 
       /* ===== ГАЛЕРЕЯ (ВСЕ 19 КАРТОЧЕК) ===== */
       const galleryItems = [
@@ -3408,6 +3725,240 @@
         });
       });
 
+      /* ===== ВИКТОРИНА-ОПРОСНИК (РАНДОМ ВОПРОСОВ И ОТВЕТОВ + ПРОЦЕНТЫ 0–100%) ===== */
+      const quizBank = [
+        {
+          q: 'В какой единственный день за всю Великую Отечественную войну не работал Московский метрополитен?',
+          options: [
+            { text: '16 октября 1941 года', correct: true },
+            { text: '7 ноября 1941 года', correct: false },
+            { text: '20 октября 1941 года', correct: false },
+            { text: '5 декабря 1941 года', correct: false }
+          ],
+          note: 'Московский метрополитен оставался главной транспортной артерией и укрытием столицы — единственным днём его закрытия стало 16 октября 1941 года.'
+        },
+        {
+          q: 'Кто руководил бригадой архитекторов, разработавшей маскировку Кремля, Большого театра и Манежа в 1941 году?',
+          options: [
+            { text: 'Академик Борис Иофан', correct: true },
+            { text: 'Председатель Моссовета Василий Пронин', correct: false },
+            { text: 'Профессор Николай Рубцов', correct: false },
+            { text: 'Генерал-лейтенант Павел Артемьев', correct: false }
+          ],
+          note: 'Под руководством академика Бориса Иофана фасады главных зданий расписали под обычные жилые кварталы, а над Мавзолеем возвели макет двухэтажного дома.'
+        },
+        {
+          q: 'Какая суточная норма хлеба полагалась рабочим оборонных предприятий Москвы после введения карточек в июле 1941 года?',
+          options: [
+            { text: '800 граммов в сутки', correct: true },
+            { text: '500 граммов в сутки', correct: false },
+            { text: '400 граммов в сутки', correct: false },
+            { text: '1000 граммов в сутки', correct: false }
+          ],
+          note: 'С июля 1941 года рабочие оборонных предприятий получали 800 г хлеба в сутки, остальные рабочие и служащие — 400–500 г, иждивенцы и дети — 300–400 г.'
+        },
+        {
+          q: 'Сколько оборонительных секторов внутри Москвы было создано приказом от 4 августа 1941 года?',
+          options: [
+            { text: '5 секторов во главе с военными академиями', correct: true },
+            { text: '3 сектора по кольцевым дорогам', correct: false },
+            { text: '7 секторов по числу вокзалов', correct: false },
+            { text: '12 секторов по числу районов', correct: false }
+          ],
+          note: 'Приказом начальника гарнизона П. А. Артемьева от 4 августа 1941 года столицу разделили на 5 оборонительных секторов во главе с военными академиями.'
+        },
+        {
+          q: 'Какое количество военных госпиталей было развёрнуто непосредственно в Москве в период её обороны?',
+          options: [
+            { text: '69 госпиталей (около 200 в регионе)', correct: true },
+            { text: '24 госпиталя', correct: false },
+            { text: '115 госпиталей', correct: false },
+            { text: '16 госпиталей', correct: false }
+          ],
+          note: 'В Москве действовало 69 военных госпиталей (около 200 в регионе), над которыми шефствовали 750 предприятий; в строй вернулись 72% раненых и 91% больных.'
+        },
+        {
+          q: 'Кого по постановлению Моссовета от 21 сентября 1941 года пускали в укрытия метро до объявления сигнала воздушной тревоги?',
+          options: [
+            { text: 'Только женщин с детьми до 12 лет', correct: true },
+            { text: 'Только рабочих ночных смен оборонных заводов', correct: false },
+            { text: 'Всех жителей без ограничений с 19:00', correct: false },
+            { text: 'Только бойцов групп самозащиты МПВО', correct: false }
+          ],
+          note: 'По постановлению Моссовета от 21 сентября 1941 года заранее, до сигнала тревоги, на станции пускали только женщин с детьми до 12 лет.'
+        },
+        {
+          q: 'На какое расстояние советские войска отбросили противника в ходе контрнаступления, начавшегося 5–6 декабря 1941 года?',
+          options: [
+            { text: 'На 100–250 километров', correct: true },
+            { text: 'На 30–40 километров', correct: false },
+            { text: 'На 400–500 километров', correct: false },
+            { text: 'На 50–70 километров', correct: false }
+          ],
+          note: 'В ходе контрнаступления враг был отброшен на 100–250 км от столицы, советские войска освободили более 11 тыс. населённых пунктов.'
+        },
+        {
+          q: 'Какое событие учебной жизни столицы освещала газета «Вечерняя Москва» № 26 от 2 февраля 1942 года?',
+          options: [
+            { text: 'Возобновление лекций в МГУ им. Ломоносова и Тимирязевской академии', correct: true },
+            { text: 'Открытие всех начальных классов во всех школах города', correct: false },
+            { text: 'Возвращение Большого театра из эвакуации в Куйбышеве', correct: false },
+            { text: 'Перевод всех вузов на круглосуточные оборонные смены', correct: false }
+          ],
+          note: '2 февраля 1942 года «Вечерняя Москва» сообщила о возобновлении лекций на восьми факультетах МГУ и в Тимирязевской академии, а также о работе мастерской при 484-й школе.'
+        }
+      ];
+
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      const quizActiveView = document.getElementById('quiz-active-view');
+      const quizResultView = document.getElementById('quiz-result-view');
+      const quizStepLabel = document.getElementById('quiz-step-label');
+      const quizScoreLive = document.getElementById('quiz-score-live');
+      const quizProgressFill = document.getElementById('quiz-progress-fill');
+      const quizQuestionText = document.getElementById('quiz-question-text');
+      const quizOptionsGrid = document.getElementById('quiz-options-grid');
+      const quizFeedback = document.getElementById('quiz-feedback');
+      const quizFeedbackLabel = document.getElementById('quiz-feedback-label');
+      const quizFeedbackText = document.getElementById('quiz-feedback-text');
+      const quizHintMeta = document.getElementById('quiz-hint-meta');
+      const quizNextBtn = document.getElementById('quiz-next-btn');
+      const quizFinalPct = document.getElementById('quiz-final-pct');
+      const quizScoreFill = document.getElementById('quiz-score-fill');
+      const quizFinalVerdict = document.getElementById('quiz-final-verdict');
+      const quizFinalSummary = document.getElementById('quiz-final-summary');
+      const quizRestartBtn = document.getElementById('quiz-restart-btn');
+
+      const LETTERS = ['А', 'Б', 'В', 'Г'];
+      let quizSession = [];
+      let quizIdx = 0;
+      let quizCorrectCount = 0;
+      let quizLocked = false;
+
+      function startQuiz() {
+        quizSession = shuffleArray(quizBank).map((item) => ({
+          q: item.q,
+          note: item.note,
+          options: shuffleArray(item.options)
+        }));
+        quizIdx = 0;
+        quizCorrectCount = 0;
+        quizActiveView.classList.remove('hidden');
+        quizResultView.classList.add('hidden');
+        renderQuizQuestion();
+      }
+
+      function renderQuizQuestion() {
+        const total = quizSession.length;
+        const item = quizSession[quizIdx];
+        quizLocked = false;
+
+        quizStepLabel.textContent = 'Вопрос ' + (quizIdx + 1) + ' из ' + total;
+        quizScoreLive.textContent = 'Верных ответов: ' + quizCorrectCount;
+        quizProgressFill.style.width = ((quizIdx / total) * 100) + '%';
+        quizQuestionText.textContent = item.q;
+
+        quizFeedback.classList.add('hidden');
+        quizNextBtn.classList.add('hidden');
+        quizHintMeta.textContent = 'Выберите один вариант ответа';
+
+        const frag = document.createDocumentFragment();
+        item.options.forEach((opt, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'quiz-opt';
+          btn.dataset.correct = String(opt.correct);
+
+          const letter = document.createElement('span');
+          letter.className = 'quiz-opt-letter';
+          letter.textContent = LETTERS[i] || String(i + 1);
+
+          const txt = document.createElement('span');
+          txt.textContent = opt.text;
+
+          btn.append(letter, txt);
+          btn.addEventListener('click', () => handleQuizAnswer(btn, opt.correct, item.note));
+          frag.appendChild(btn);
+        });
+        quizOptionsGrid.replaceChildren(frag);
+      }
+
+      function handleQuizAnswer(selectedBtn, isCorrect, note) {
+        if (quizLocked) return;
+        quizLocked = true;
+
+        if (isCorrect) quizCorrectCount += 1;
+        quizScoreLive.textContent = 'Верных ответов: ' + quizCorrectCount;
+
+        quizOptionsGrid.querySelectorAll('.quiz-opt').forEach((btn) => {
+          btn.disabled = true;
+          const ok = btn.dataset.correct === 'true';
+          if (ok) {
+            btn.classList.add('is-correct');
+          } else if (btn === selectedBtn) {
+            btn.classList.add('is-wrong');
+          } else {
+            btn.classList.add('is-dimmed');
+          }
+        });
+
+        quizFeedbackLabel.textContent = isCorrect ? 'Верно • Историческая справка' : 'Неверно • Историческая справка';
+        quizFeedbackText.textContent = note;
+        quizFeedback.classList.remove('hidden');
+
+        const isLast = quizIdx === quizSession.length - 1;
+        quizProgressFill.style.width = (((quizIdx + 1) / quizSession.length) * 100) + '%';
+        quizNextBtn.textContent = isLast ? 'Показать результат →' : 'Следующий вопрос →';
+        quizNextBtn.classList.remove('hidden');
+        quizHintMeta.textContent = isLast ? 'Все вопросы пройдены' : 'Переходите к следующему вопросу';
+      }
+
+      function showQuizResult() {
+        const total = quizSession.length;
+        const pct = Math.round((quizCorrectCount / total) * 100);
+
+        quizActiveView.classList.add('hidden');
+        quizResultView.classList.remove('hidden');
+
+        quizFinalPct.textContent = pct + '%';
+        quizScoreFill.style.width = pct + '%';
+
+        let verdict = 'Стоит перечитать хронику суток';
+        if (pct === 100) {
+          verdict = 'Безупречное знание хроники прифронтовой Москвы';
+        } else if (pct >= 75) {
+          verdict = 'Отличный результат';
+        } else if (pct >= 50) {
+          verdict = 'Хорошая база, но часть деталей ускользнула';
+        }
+
+        quizFinalVerdict.textContent = verdict;
+        quizFinalSummary.textContent = 'Правильных ответов: ' + quizCorrectCount + ' из ' + total + ' (' + pct + '%). При повторном запуске порядок вопросов и вариантов ответа обновится.';
+      }
+
+      if (quizNextBtn) {
+        quizNextBtn.addEventListener('click', () => {
+          if (quizIdx < quizSession.length - 1) {
+            quizIdx += 1;
+            renderQuizQuestion();
+          } else {
+            showQuizResult();
+          }
+        });
+      }
+      if (quizRestartBtn) {
+        quizRestartBtn.addEventListener('click', startQuiz);
+      }
+
       /* ===== КОНСТРУКТОР ХЛЕБНОГО ПАЙКА (ОРИГИНАЛЬНЫЙ, 1000 Г) ===== */
       const breadNorms = {
         '1941': [
@@ -3590,6 +4141,7 @@
 
         if (e.key === 'Escape') {
           closeMobileMenu();
+          closeAudioPopover();
           return;
         }
 
@@ -3609,6 +4161,7 @@
 
       buildBreadCategories();
       renderBreadVisual();
+      startQuiz();
       initScrollReveals();
     })();
   </script>
