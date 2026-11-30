@@ -7,26 +7,26 @@
   <meta name="description" content="Интерактивный цифровой музей повседневной жизни, труда и обороны Москвы осенью 1941 — зимой 1942 годов." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --header-h: 64px;
-      --bg: #0E1116;
-      --panel: #151A22;
-      --panel-alt: #1C222D;
-      --paper: #F4EFE6;
+      --bg: #121316;
+      --panel: #191B20;
+      --panel-alt: #21242B;
+      --paper: #F3EFE6;
       --ink: #1C1917;
-      --ivory: #F5F2EB;
-      --muted: #9CA3AF;
-      --crimson: #B91C1C;
-      --crimson-hover: #991B1B;
-      --crimson-text: #F87171;
-      --brass: #C59B27;
-      --brass-light: #E0B84C;
-      --ok: #22C55E;
-      --border: rgba(255, 255, 255, 0.12);
-      --sky-top: rgba(56, 78, 102, 0.32);
-      --sky-glow: rgba(197, 155, 39, 0.14);
+      --ivory: #F4F1EA;
+      --muted: #9FA6B2;
+      --crimson: #9E2A2B;
+      --crimson-hover: #822021;
+      --crimson-text: #E57373;
+      --brass: #B89552;
+      --brass-light: #D4B475;
+      --ok: #2E9E5B;
+      --border: rgba(255, 255, 255, 0.11);
+      --sky-top: rgba(48, 60, 74, 0.28);
+      --sky-glow: rgba(184, 149, 82, 0.11);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -89,8 +89,6 @@
       }
       .scene-enter { animation: sceneFadeSlide 0.32s var(--ease-out) forwards; }
     }
-
-    /* ===== ШАПКА ===== */
     .site-header {
       position: sticky;
       top: 0;
@@ -120,12 +118,12 @@
       border: 1px solid rgba(197, 155, 39, 0.55);
       display: grid;
       place-items: center;
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-weight: 800;
       font-size: 1.05rem;
     }
     .brand-title {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-weight: 700;
       font-size: 0.9rem;
       line-height: 1.2;
@@ -164,8 +162,6 @@
     .clock-svg { display: none; width: 26px; height: 26px; flex-shrink: 0; }
     .clock-time { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; font-weight: 700; font-size: 0.84rem; color: var(--brass); line-height: 1; }
     .clock-phase { display: none; font-size: 0.75rem; color: var(--muted); max-width: 128px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-
-    /* ===== БЛОК АУДИО РЯДОМ С «НОРМА ХЛЕБА» ===== */
     .audio-wrap { position: relative; display: flex; align-items: center; }
     .audio-pill {
       display: flex;
@@ -235,7 +231,7 @@
       gap: 8px;
     }
     .audio-track-name {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--ivory);
@@ -330,8 +326,6 @@
     }
 
     main { position: relative; z-index: 1; }
-
-    /* ===== HERO ===== */
     .hero { padding: 36px 0 48px; border-bottom: 1px solid var(--border); }
     .hero-grid { display: grid; gap: 32px; align-items: center; }
     @media (min-width: 1024px) {
@@ -352,7 +346,7 @@
     }
 
     h1 {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: clamp(1.9rem, 3.8vw, 3.05rem);
       font-weight: 800;
       line-height: 1.12;
@@ -497,16 +491,15 @@
 
     .photo-caption {
       padding: 12px 14px;
-      background: rgba(14, 17, 22, 0.92);
+      background: rgba(18, 19, 22, 0.94);
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      font-family: "PT Serif", Georgia, serif;
-      font-style: italic;
-      font-size: 0.85rem;
-      color: rgba(245, 242, 235, 0.88);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      color: rgba(244, 241, 234, 0.86);
     }
     .archive-badge {
       flex-shrink: 0;
@@ -561,8 +554,6 @@
 
     .section-block { padding: 48px 0; }
     .section-bordered { border-top: 1px solid var(--border); }
-
-    /* ===== ТАЙМЛАЙН И СЦЕНЫ ===== */
     .timeline-bar {
       background: rgba(21, 26, 34, 0.96);
       border: 1px solid rgba(197, 155, 39, 0.45);
@@ -588,7 +579,7 @@
       color: var(--brass);
     }
     .timeline-heading {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: 1.2rem;
       font-weight: 700;
       margin-top: 2px;
@@ -701,7 +692,7 @@
     }
 
     .scene-title {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: clamp(1.48rem, 3vw, 2.25rem);
       font-weight: 700;
       line-height: 1.2;
@@ -712,6 +703,8 @@
     @media (min-width: 1024px) {
       .scene-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
       .scene-grid.wide-right { grid-template-columns: 5fr 7fr; }
+      .scene-grid.editorial-split { grid-template-columns: 7fr 5fr; }
+      .scene-grid > figure.photo-frame { position: sticky; top: calc(var(--header-h) + 20px); }
     }
 
     .stack { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
@@ -783,8 +776,6 @@
       gap: 12px;
     }
     .scene-foot-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-    /* ===== СЛАЙДЕР МАСКИРОВКИ ===== */
     .compare-box {
       background: var(--bg);
       border: 1px solid rgba(197, 155, 39, 0.42);
@@ -792,7 +783,7 @@
       padding: 16px;
       min-width: 0;
     }
-    .compare-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; font-weight: 700; margin: 4px 0 12px; }
+    .compare-title { font-family: "PT Serif", Georgia, serif; font-size: 1.1rem; font-weight: 700; margin: 4px 0 12px; }
     .compare-stage {
       position: relative;
       width: 100%;
@@ -863,8 +854,6 @@
     }
     .compare-range-row input { flex: 1 1 120px; min-width: 0; max-width: 180px; accent-color: var(--brass); cursor: pointer; }
     .compare-note { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.82rem; color: rgba(245, 242, 235, 0.82); margin-top: 10px; }
-
-    /* ===== МПВО ===== */
     .mpvo-box {
       background: var(--bg);
       border: 1px solid rgba(197, 155, 39, 0.42);
@@ -892,17 +881,14 @@
       font-weight: 700;
     }
     .mpvo-panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
+      background: var(--panel-alt);
       border-radius: 8px;
       padding: 14px;
       font-size: 0.9rem;
       line-height: 1.55;
-      color: rgba(245, 242, 235, 0.92);
+      color: rgba(244, 241, 234, 0.92);
     }
     .mpvo-label { color: var(--brass); font-family: "JetBrains Mono", monospace; }
-
-    /* ===== ОБЩИЕ ЗАГОЛОВКИ СЕКЦИЙ ===== */
     .section-header {
       display: flex;
       flex-wrap: wrap;
@@ -912,14 +898,12 @@
       margin-bottom: 24px;
     }
     .section-title {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: clamp(1.65rem, 3.2vw, 2.35rem);
       font-weight: 700;
       margin-top: 4px;
     }
     .section-desc { color: var(--muted); font-size: 0.95rem; margin-top: 6px; max-width: 65ch; }
-
-    /* ===== ТАКТИЧЕСКАЯ СХЕМА ===== */
     .years-panel {
       padding: 16px;
       border-radius: 12px;
@@ -929,7 +913,7 @@
     .years-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
     .years-grid { display: grid; gap: 12px; margin-top: 12px; }
     @media (min-width: 768px) { .years-grid { grid-template-columns: 1fr 1fr; } }
-    .year-box { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 14px; font-size: 0.875rem; line-height: 1.55; }
+    .year-box { background: var(--panel-alt); border-radius: 8px; padding: 14px; font-size: 0.875rem; line-height: 1.55; }
     .year-box-title { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 0.78rem; color: var(--brass-light); margin-bottom: 6px; }
 
     .svg-scroll {
@@ -961,7 +945,7 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .legend-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
+    .legend-title { font-family: "PT Serif", Georgia, serif; font-size: 1.15rem; font-weight: 700; }
 
     .footnote-grid { display: grid; gap: 10px; }
     @media (min-width: 768px) { .footnote-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -1019,11 +1003,9 @@
     }
     .dossier-sector { color: var(--crimson); font-weight: 700; }
     .dossier-date { color: rgba(28, 25, 23, 0.72); }
-    .dossier-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; font-weight: 700; margin: 10px 0 8px; }
+    .dossier-title { font-family: "PT Serif", Georgia, serif; font-size: 1.3rem; font-weight: 700; margin: 10px 0 8px; }
     .dossier-desc { font-size: 0.92rem; line-height: 1.6; max-width: 65ch; }
     .dossier-caption { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.8rem; background: rgba(28, 25, 23, 0.06); padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(28, 25, 23, 0.14); }
-
-    /* ===== ГАЛЕРЕЯ ===== */
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; }
     .filter-btn {
       padding: 8px 14px;
@@ -1040,16 +1022,20 @@
     .filter-btn:hover { color: var(--ivory); border-color: rgba(197, 155, 39, 0.5); }
     .filter-btn.is-active { background: var(--crimson); color: var(--ivory); border-color: var(--crimson); font-weight: 700; }
 
-    .gallery-grid { column-count: 1; column-gap: 20px; }
-    @media (min-width: 640px) { .gallery-grid { column-count: 2; } }
-    @media (min-width: 1024px) { .gallery-grid { column-count: 3; } }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .gallery-card {
-      break-inside: avoid;
-      display: inline-block;
+      display: flex;
+      flex-direction: column;
       width: 100%;
-      margin-bottom: 20px;
-      background: #141820;
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
@@ -1074,8 +1060,8 @@
     }
     .gal-body { padding: 16px; border-top: 1px solid var(--border); }
     .gal-meta { display: flex; justify-content: space-between; gap: 8px; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--brass); text-transform: uppercase; margin-bottom: 6px; }
-    .gal-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
-    .gal-cap { font-family: "PT Serif", Georgia, serif; font-style: italic; font-size: 0.82rem; color: var(--muted); margin-bottom: 12px; }
+    .gal-title { font-family: "PT Serif", Georgia, serif; font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+    .gal-cap { font-size: 0.83rem; line-height: 1.45; color: var(--muted); margin-bottom: 12px; }
     .gal-toggle {
       width: 100%;
       padding: 9px 12px;
@@ -1125,7 +1111,7 @@
       border-bottom: 1px solid #1A1815;
       padding: 5px 0;
       text-align: center;
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-weight: 800;
       font-size: 1.05rem;
       letter-spacing: 0.06em;
@@ -1153,8 +1139,6 @@
       font-weight: 600;
     }
     .newsprint-open-btn:hover { background: var(--crimson); }
-
-    /* ===== ВИКТОРИНА-ОПРОСНИК ===== */
     .quiz-card {
       background: rgba(21, 26, 34, 0.94);
       border: 1px solid rgba(197, 155, 39, 0.45);
@@ -1187,7 +1171,7 @@
       transition: width 0.35s var(--ease-out);
     }
     .quiz-question {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: clamp(1.22rem, 2.4vw, 1.65rem);
       font-weight: 700;
       line-height: 1.3;
@@ -1292,7 +1276,7 @@
       transition: width 0.5s var(--ease-out);
     }
     .quiz-verdict {
-      font-family: "Playfair Display", Georgia, serif;
+      font-family: "PT Serif", Georgia, serif;
       font-size: 1.35rem;
       font-weight: 700;
     }
@@ -1301,8 +1285,6 @@
       font-size: 0.95rem;
       max-width: 54ch;
     }
-
-    /* ===== ПОДВАЛ ===== */
     .site-footer {
       border-top: 1px solid var(--border);
       background: var(--bg);
@@ -1311,15 +1293,13 @@
       color: var(--muted);
     }
     .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
-    .footer-title { font-family: "Playfair Display", Georgia, serif; font-weight: 700; font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px; }
+    .footer-title { font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px; }
     .footer-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
     @media (min-width: 768px) {
       .footer-right { align-items: flex-end; text-align: right; }
     }
     .footer-author strong { color: var(--ivory); }
     .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-
-    /* ===== МОДАЛЬНЫЕ ОКНА ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1358,11 +1338,9 @@
       border-bottom: 1px solid var(--border);
       border-radius: 16px 16px 0 0;
     }
-    .modal-title { font-family: "Playfair Display", Georgia, serif; font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
+    .modal-title { font-family: "PT Serif", Georgia, serif; font-size: 1.25rem; font-weight: 700; margin-top: 2px; }
     .modal-title.sub { font-size: 1.05rem; }
     .modal-body { padding: 20px; display: grid; gap: 18px; }
-
-    /* ===== КОНСТРУКТОР ХЛЕБА ===== */
     .bread-bar {
       display: flex;
       flex-wrap: wrap;
@@ -1435,8 +1413,7 @@
     }
 
     .bread-stage {
-      background: #0A0D12;
-      border: 1px solid var(--border);
+      background: #0D0E11;
       border-radius: 10px;
       padding: 16px;
       display: flex;
@@ -1458,11 +1435,9 @@
     .bread-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 12px; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; }
     .legend-active { color: var(--brass-light); }
     .legend-muted { color: var(--muted); }
-    .bread-sub { margin-top: 12px; padding: 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); font-family: "JetBrains Mono", monospace; font-size: 0.8rem; color: var(--brass-light); line-height: 1.5; }
+    .bread-sub { margin-top: 12px; padding: 12px 14px; border-radius: 8px; background: var(--panel-alt); font-size: 0.85rem; color: var(--ivory); line-height: 1.5; }
     .bread-slice-group { transition: opacity 0.25s ease, transform 0.25s ease; }
     .bread-slice-cut { opacity: 0.14; transform: translateY(-6px); }
-
-    /* ===== ЛАЙТБОКС ===== */
     .lb-media { background: #000; display: flex; justify-content: center; padding: 14px; max-height: 70vh; overflow-y: auto; }
     .lb-media img { max-height: 64vh; width: auto; object-fit: contain; border-radius: 4px; }
     .lb-press-sheet {
@@ -1612,14 +1587,14 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="eyebrow">Конкурс КИПФИН «Страницы народного подвига. Битва за Москву»</div>
+            <div class="eyebrow">Москва • Октябрь 1941 — февраль 1942 гг.</div>
             <h1>24 часа в прифронтовой Москве: <span>хроника 1941–1942 гг.</span></h1>
-            <p class="hero-lead">Повседневная жизнь, работа тыла и оборона столицы</p>
+            <p class="hero-lead">Как жили, работали и держали оборону москвичи в осаждённой столице</p>
             <p class="body-text">
-              Осенью 1941 года линия фронта подошла к Москве на 30–40 километров. Город перешёл на осадное положение, но заводы, транспорт, госпитали и школы продолжали работу. На этой странице собраны архивные фотографии, выдержки из дневников, газеты «Вечерняя Москва» и официальных документов, объединённые в один собирательный день прифронтовой столицы.
+              Осенью 1941 года линия фронта подошла к Москве на 30–40 километров. В городе ввели осадное положение и светомаскировку, но заводы, метро, школы и госпитали не прекращали работу. Семь глав хроники связывают архивные снимки, дневники горожан, полосы «Вечерней Москвы» и сводки обороны в единый суточный ритм столицы.
             </p>
             <p class="hero-note">
-              Временные отметки объединяют документальные свидетельства осени 1941 — зимы 1942 года и показывают типичный суточный ритм города в период Московской битвы.
+              От морозного рассвета и заводской смены до ночных дежурств МПВО на крышах и укрытий в тоннелях метрополитена.
             </p>
             <div class="hero-actions">
               <a href="#chronicle-24h" class="btn-primary">Начать хронику ↓</a>
@@ -1796,7 +1771,7 @@
 
             <h2 class="scene-title">Дорога на завод. Замаскированная столица</h2>
 
-            <div class="scene-grid">
+            <div class="scene-grid editorial-split">
               <div class="stack">
                 <p class="body-text">
                   С <strong>30 июня 1941 года</strong> в Москве действовала полная светомаскировка. Автобусы мобилизовали на фронт, трамваи ходили с перебоями, поэтому основной транспортной артерией оставался <strong>Московский метрополитен</strong> — единственный день за всю войну, когда он не работал, пришёлся на <strong>16 октября 1941 года</strong>.
@@ -2350,6 +2325,7 @@
           <div class="footer-author">
             <div>Автор: <strong>Антюфеев Александр Евгеньевич</strong></div>
             <div>2 курс, группа 825, специальность «Информационные системы и программирование» (ИСиП)</div>
+            <div>Научный руководитель: <strong>Шкурина Елизавета Сергеевна</strong></div>
           </div>
           <div class="footer-actions">
             <button type="button" class="btn-sm" data-open-map>Схема обороны</button>
@@ -2434,11 +2410,13 @@
                 </g>
               </g>
 
-              <circle cx="715" cy="255" r="115" fill="none" stroke="rgba(197, 155, 39, 0.35)" stroke-width="1.5" />
-              <circle cx="715" cy="255" r="56" fill="rgba(185, 28, 28, 0.14)" stroke="#B91C1C" stroke-width="2.2" />
-              <text x="715" y="328" text-anchor="middle" fill="#F87171" font-family="JetBrains Mono" font-weight="bold" font-size="10">САДОВОЕ КОЛЬЦО</text>
+              <circle cx="715" cy="255" r="115" fill="none" stroke="rgba(184, 149, 82, 0.38)" stroke-width="1.5" />
+              <text x="715" y="132" text-anchor="middle" fill="#D4B475" font-family="JetBrains Mono" font-size="9.5">ОКРУЖНАЯ Ж/Д</text>
+              <circle cx="715" cy="255" r="56" fill="rgba(158, 42, 43, 0.16)" stroke="#9E2A2B" stroke-width="2.2" />
+              <text x="715" y="328" text-anchor="middle" fill="#E57373" font-family="JetBrains Mono" font-weight="bold" font-size="10">САДОВОЕ КОЛЬЦО</text>
 
               <path d="M475 195 Q595 225 655 268 T735 282 T835 355 T945 455" fill="none" stroke="#2B4257" stroke-width="8" stroke-linecap="round" opacity="0.88" />
+              <text x="888" y="422" fill="#7FA4C4" font-family="JetBrains Mono" font-size="10" transform="rotate(38 888 422)">р. Москва</text>
 
               <g stroke="#F87171" stroke-width="2.5" opacity="0.8">
                 <line x1="360" y1="115" x2="275" y2="95" />
@@ -2667,8 +2645,6 @@
         mobileToggle.setAttribute('aria-expanded', 'false');
         mobileToggle.textContent = 'Меню';
       }
-
-      /* ===== МУЗЫКАЛЬНОЕ СОПРОВОЖДЕНИЕ И ПОЛЗУНОК ГРОМКОСТИ ===== */
       const bgMusic = document.getElementById('bg-music');
       const audioPill = document.getElementById('audio-pill');
       const audioMainBtn = document.getElementById('audio-main-btn');
@@ -2799,8 +2775,6 @@
           item.addEventListener('click', closeMobileMenu);
         });
       }
-
-      /* ===== ЗАЩИТА ОТ ОШИБОК ЗАГРУЗКИ ФОТО ===== */
       function handleImgError(imgEl) {
         if (!imgEl || !imgEl.getAttribute('src') || imgEl.dataset.fallbackApplied === 'true') return;
         if (imgEl.closest('#masking-compare-stage')) return;
@@ -2837,8 +2811,6 @@
       document.querySelectorAll('img').forEach((img) => {
         if (img.complete && img.naturalWidth === 0) handleImgError(img);
       });
-
-      /* ===== ОДНОРАЗОВОЕ ПОЯВЛЕНИЕ БЛОКОВ + СЧЁТЧИК KPI ===== */
       function animateCounter(el) {
         const target = parseFloat(el.dataset.count);
         if (Number.isNaN(target)) return;
@@ -2887,8 +2859,6 @@
         }, { threshold: 0.14 });
         items.forEach((el) => io.observe(el));
       }
-
-      /* ===== СТЕК МОДАЛЬНЫХ ОКОН (z-60 базовые, z-70 лайтбокс + focus trap) ===== */
       const modalStack = [];
       let prevOverflow = '';
       const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])';
@@ -2933,8 +2903,6 @@
           requestAnimationFrame(() => removed.opener.focus({ preventScroll: true }));
         }
       }
-
-      /* ===== ЛАЙТБОКС С ДИНАМИЧЕСКИМ ЛИСТАНИЕМ ПО ФИЛЬТРУ ===== */
       const lightboxModal = document.getElementById('photo-lightbox');
       const lbMediaBox = document.getElementById('lb-media-box');
       const lbImg = document.getElementById('lb-image');
@@ -3053,8 +3021,6 @@
         if (img) img.addEventListener('click', () => openLightboxFromImg(img, false));
         if (btn && img) btn.addEventListener('click', () => openLightboxFromImg(img, false));
       });
-
-      /* ===== ХРОНИКА СУТОК ===== */
       const scenes = Array.from(document.querySelectorAll('.day-scene'));
       const tlNodes = Array.from(document.querySelectorAll('.tl-node'));
       const prevBtn = document.getElementById('btn-prev-event');
@@ -3149,8 +3115,6 @@
       } else {
         syncClock(scenes[0]);
       }
-
-      /* ===== СЛАЙДЕР МАСКИРОВКИ БОЛЬШОГО ТЕАТРА ===== */
       const compareStage = document.getElementById('masking-compare-stage');
       const compareClip = document.getElementById('masking-clip-layer');
       const compareDivider = document.getElementById('masking-divider');
@@ -3185,8 +3149,6 @@
         compareStage.addEventListener('pointercancel', stop);
         compareStage.addEventListener('lostpointercapture', stop);
       }
-
-      /* ===== ВКЛАДКИ МПВО ===== */
       const mpvoData = {
         1: { label: 'Дежурства:', text: 'По приказу от 7 июля 1941 года жильцы по графику дежурили на чердаках и крышах, где заранее расставляли ящики с песком, бочки с водой и щипцы для сброса зажигательных бомб.' },
         2: { label: 'Оповещение:', text: 'Районные посты МПВО передавали сигналы воздушной тревоги, проверяли соблюдение светомаскировки и направляли прохожих в ближайшие убежища.' },
@@ -3210,8 +3172,6 @@
           });
         });
       });
-
-      /* ===== МОДАЛКА: ТАКТИЧЕСКАЯ СХЕМА ОБОРОНЫ (5 СЕКТОРОВ) ===== */
       const mapModal = document.getElementById('tactical-map-modal');
       document.querySelectorAll('[data-open-map]').forEach((btn) => {
         btn.addEventListener('click', () => openModal(mapModal));
@@ -3336,8 +3296,6 @@
       });
       tmapPhoto.addEventListener('click', () => openLightboxFromImg(tmapPhoto, false));
       tmapZoom.addEventListener('click', () => openLightboxFromImg(tmapPhoto, false));
-
-      /* ===== ГАЛЕРЕЯ (ВСЕ 19 КАРТОЧЕК) ===== */
       const galleryItems = [
         {
           id: 'gal-1', cat: 'defense', catLabel: 'Оборона и ПВО',
@@ -3724,8 +3682,6 @@
           });
         });
       });
-
-      /* ===== ВИКТОРИНА-ОПРОСНИК (РАНДОМ ВОПРОСОВ И ОТВЕТОВ + ПРОЦЕНТЫ 0–100%) ===== */
       const quizBank = [
         {
           q: 'В какой единственный день за всю Великую Отечественную войну не работал Московский метрополитен?',
@@ -3958,8 +3914,6 @@
       if (quizRestartBtn) {
         quizRestartBtn.addEventListener('click', startQuiz);
       }
-
-      /* ===== КОНСТРУКТОР ХЛЕБНОГО ПАЙКА (ОРИГИНАЛЬНЫЙ, 1000 Г) ===== */
       const breadNorms = {
         '1941': [
           { id: 'def41', title: 'Рабочие оборонных предприятий', badge: '800 г / день', grams: 800, note: 'Высшая суточная норма по карточной системе, введённой в Москве в июле 1941 г.' },
@@ -4097,8 +4051,6 @@
       breadModal.addEventListener('click', (e) => {
         if (e.target === breadModal) closeModal(breadModal);
       });
-
-      /* ===== КЛАВИАТУРНАЯ НАВИГАЦИЯ И FOCUS TRAP ===== */
       window.addEventListener('keydown', (e) => {
         const topModal = getTopModal();
         if (topModal) {
