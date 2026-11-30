@@ -1287,19 +1287,42 @@
     }
     .site-footer {
       border-top: 1px solid var(--border);
-      background: var(--bg);
-      padding: 28px 0;
-      font-size: 0.82rem;
-      color: var(--muted);
+      background: #16181D;
+      padding: 40px 16px 44px;
+      text-align: center;
+      color: var(--ivory);
     }
-    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
-    .footer-title { font-family: "PT Serif", Georgia, serif; font-weight: 700; font-size: 0.95rem; color: var(--ivory); margin-bottom: 4px; }
-    .footer-right { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
-    @media (min-width: 768px) {
-      .footer-right { align-items: flex-end; text-align: right; }
+    .footer-colophon {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: rgba(244, 241, 234, 0.88);
     }
-    .footer-author strong { color: var(--ivory); }
-    .footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .footer-title {
+      font-family: "PT Serif", Georgia, serif;
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .footer-divider {
+      width: 56px;
+      height: 1px;
+      background: rgba(184, 149, 82, 0.55);
+      margin: 12px auto;
+    }
+    .footer-colophon strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .footer-supervisor {
+      margin-top: 8px;
+    }
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -2316,22 +2339,16 @@
 
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-title">24 часа в прифронтовой Москве: хроника 1941–1942 гг.</div>
-          <p>Конкурс творческих работ КИПФИН Финансового университета «Страницы народного подвига. Битва за Москву»</p>
-        </div>
-        <div class="footer-right">
-          <div class="footer-author">
-            <div>Автор: <strong>Антюфеев Александр Евгеньевич</strong></div>
-            <div>2 курс, группа 825, специальность «Информационные системы и программирование» (ИСиП)</div>
-            <div>Научный руководитель: <strong>Шкурина Елизавета Сергеевна</strong></div>
-          </div>
-          <div class="footer-actions">
-            <button type="button" class="btn-sm" data-open-map>Схема обороны</button>
-            <a href="#quiz-section" class="btn-sm">Викторина</a>
-          </div>
-        </div>
+      <div class="footer-colophon">
+        <div class="footer-title">24 часа в прифронтовой Москве: хроника 1941–1942 гг.</div>
+        <div>Конкурс творческих работ КИПФИН Финансового университета</div>
+        <div>«Страницы народного подвига. Битва за Москву»</div>
+
+        <div class="footer-divider" aria-hidden="true"></div>
+
+        <div>Автор: <strong>Антюфеев Александр Евгеньевич</strong></div>
+        <div>2 курс, группа 825, специальность «Информационные системы и программирование» (ИСиП)</div>
+        <div class="footer-supervisor">Научный руководитель: <strong>Шкурина Елизавета Сергеевна</strong></div>
       </div>
     </div>
   </footer>
