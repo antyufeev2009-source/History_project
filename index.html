@@ -1286,11 +1286,13 @@
       max-width: 54ch;
     }
     .site-footer {
-      border-top: 1px solid var(--border);
-      background: #16181D;
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      background: #181A20;
       padding: 40px 16px 44px;
       text-align: center;
-      color: var(--ivory);
+      color: #FFFFFF;
     }
     .footer-colophon {
       max-width: 680px;
@@ -1299,26 +1301,26 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       line-height: 1.6;
-      color: rgba(244, 241, 234, 0.88);
+      color: #F4F1EA;
     }
     .footer-title {
       font-family: "PT Serif", Georgia, serif;
       font-weight: 700;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       color: #FFFFFF;
       margin-bottom: 2px;
     }
     .footer-divider {
       width: 56px;
       height: 1px;
-      background: rgba(184, 149, 82, 0.55);
+      background: rgba(212, 180, 117, 0.75);
       margin: 12px auto;
     }
     .footer-colophon strong {
       color: #FFFFFF;
-      font-weight: 600;
+      font-weight: 700;
     }
     .footer-supervisor {
       margin-top: 8px;
