@@ -7,13 +7,13 @@
   <meta name="description" content="Интерактивный цифровой музей повседневной жизни, труда и обороны Москвы осенью 1941 — зимой 1942 годов." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --header-h: 96px;
       --font-display: "Oswald", "Arial Narrow", sans-serif;
       --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
-      --font-serif: "Lora", Georgia, serif;
+      --font-serif: Georgia, "Times New Roman", serif;
       --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
       --bg: #121316;
@@ -135,9 +135,16 @@
       position: sticky;
       top: 0;
       z-index: 45;
+      border-bottom: 1px solid var(--border);
+    }
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
       background: rgba(14, 17, 22, 0.96);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      pointer-events: none;
     }
 
     .header-row {
@@ -181,7 +188,7 @@
     .brand-sub {
       display: none;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--brass);
       text-transform: uppercase;
       white-space: nowrap;
@@ -276,9 +283,9 @@
     }
     .clock-phase {
       display: none;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      max-width: 132px;
+      max-width: 138px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -471,8 +478,14 @@
 
     .radio-status {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.75rem;
+      color: var(--crimson-text);
+    }
+    .radio-hist-note {
+      font-size: 0.75rem;
       color: var(--muted);
+      line-height: 1.38;
+      padding-top: 2px;
     }
 
     .drawer-action-btn {
@@ -534,15 +547,17 @@
     @media (min-width: 640px) {
       .header-row { height: 62px; }
       .tools-trigger-label { display: inline; }
-      .tools-trigger.is-radio-playing .tools-freq-badge { display: inline; }
       .tools-drawer {
         position: absolute;
         top: calc(100% + 10px);
         left: auto;
         right: 0;
-        width: 332px;
+        width: 336px;
         max-height: calc(100dvh - var(--header-h) - 20px);
       }
+    }
+    @media (min-width: 768px) {
+      .tools-trigger.is-radio-playing .tools-freq-badge { display: inline; }
     }
     @media (min-width: 720px) {
       .brand-mark { width: 38px; height: 38px; }
@@ -722,13 +737,13 @@
       right: 10px;
       bottom: 10px;
       z-index: 5;
-      padding: 7px 11px;
-      min-height: 34px;
-      border-radius: 7px;
-      background: rgba(14, 17, 22, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 8px 12px;
+      min-height: 40px;
+      border-radius: 8px;
+      background: rgba(14, 17, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: var(--ivory);
       transition: background 0.2s ease, border-color 0.2s ease;
     }
@@ -820,7 +835,6 @@
       margin-bottom: 8px;
     }
     @media (min-width: 768px) { .scroll-hint.hide-md { display: none; } }
-    @media (min-width: 900px) { .scroll-hint.hide-lg { display: none; } }
 
     .timeline-bar {
       background: rgba(25, 27, 32, 0.96);
@@ -1227,12 +1241,13 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
-      align-items: start;
+      align-items: stretch;
     }
     @media (min-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
 
     .gallery-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       width: 100%;
@@ -1253,45 +1268,78 @@
       z-index: 4;
       padding: 3px 8px;
       border-radius: 4px;
-      background: rgba(14, 17, 22, 0.9);
+      background: rgba(14, 17, 22, 0.92);
       border: 1px solid rgba(184, 149, 82, 0.5);
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       color: var(--brass-light);
     }
-    .gal-body { padding: 16px; border-top: 1px solid var(--border); }
-    .gal-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--brass-light); text-transform: uppercase; margin-bottom: 6px; }
+    .gal-body {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .gal-meta { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 0.75rem; color: var(--brass-light); text-transform: uppercase; margin-bottom: 6px; }
     .gal-title { font-family: var(--font-sans); font-size: 1rem; font-weight: 600; line-height: 1.32; margin-bottom: 6px; }
-    .gal-cap { font-size: 0.83rem; line-height: 1.45; color: var(--muted); margin-bottom: 12px; }
+    .gal-cap { font-size: 0.84rem; line-height: 1.46; color: var(--muted); margin-bottom: 14px; }
     .gal-toggle {
+      margin-top: auto;
       width: 100%;
       padding: 9px 12px;
-      min-height: 42px;
+      min-height: 44px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       font-weight: 600;
       background: var(--panel-alt);
       border: 1px solid rgba(184, 149, 82, 0.4);
       color: var(--brass-light);
       transition: background 0.2s ease, color 0.2s ease;
     }
+    .gal-toggle:hover { background: rgba(184, 149, 82, 0.16); color: var(--ivory); }
     .gal-toggle.is-open { background: var(--crimson); color: var(--ivory); border-color: rgba(184, 149, 82, 0.5); }
     .gal-conspect {
-      margin-top: 12px;
-      max-height: 220px;
+      position: absolute;
+      inset: 0;
+      z-index: 9;
       overflow-y: auto;
       background: var(--paper);
       color: var(--ink);
       border-left: 4px solid var(--crimson);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 0.84rem;
+      padding: 16px;
+      font-size: 0.86rem;
+      line-height: 1.54;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
-    .gal-conspect ul { padding-left: 16px; display: grid; gap: 6px; margin-top: 6px; }
+    .gal-conspect-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(28, 25, 23, 0.18);
+    }
+    .gal-conspect-close {
+      padding: 6px 10px;
+      min-height: 36px;
+      border-radius: 6px;
+      background: var(--crimson);
+      color: var(--ivory);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .gal-conspect-close:hover { background: var(--crimson-hover); }
+    .gal-conspect-title { font-weight: 700; font-size: 0.94rem; line-height: 1.3; }
+    .gal-conspect ul { padding-left: 18px; display: grid; gap: 7px; }
 
     .newsprint-wrap {
       background: #EFE7D6;
@@ -1397,7 +1445,7 @@
     }
     .source-badge {
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       padding: 2px 8px;
       border-radius: 4px;
       background: rgba(158, 42, 43, 0.22);
@@ -1533,21 +1581,85 @@
     .footer-divider { width: 56px; height: 1px; background: rgba(212, 180, 117, 0.75); margin: 12px auto; }
     .footer-colophon strong { color: #FFFFFF; font-weight: 700; }
     .footer-supervisor { margin-top: 6px; }
+    .footer-sources-btn {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      min-height: 44px;
+      border-radius: 10px;
+      background: rgba(184, 149, 82, 0.14);
+      border: 1px solid rgba(184, 149, 82, 0.52);
+      color: var(--brass-light);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .footer-sources-btn:hover { background: var(--crimson); border-color: var(--brass); color: var(--ivory); }
 
+    /* ===== КИНОХРОНИКА 1942 Г. И РАЗБОР ОШИБОК ВИКТОРИНЫ ===== */
+    .chronicle-video-box {
+      background: #141820;
+      border: 1px solid rgba(184, 149, 82, 0.42);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chronicle-video-player {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      background: #0B0E13;
+      border: 1px solid var(--border);
+    }
+    .chronicle-video-fallback {
+      padding: 14px;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      border-left: 4px solid var(--crimson);
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+    .quiz-review-list {
+      width: 100%;
+      max-width: 680px;
+      text-align: left;
+      display: grid;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .quiz-review-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--crimson);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.48;
+    }
+    .quiz-review-q { font-weight: 600; color: var(--ivory); margin-bottom: 4px; }
+    .quiz-review-ok { color: #86EFAC; font-family: var(--font-mono); font-size: 0.78rem; margin-bottom: 4px; }
+    .quiz-review-note { color: var(--muted); font-size: 0.82rem; }
 
     /* ===== МОДАЛЬНЫЕ ОКНА И ТАКТИЧЕСКАЯ КАРТА ===== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.9);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 8, 12, 0.94);
       display: flex;
       align-items: flex-start;
       justify-content: center;
       padding: 8px;
       overflow-y: auto;
     }
+    .modal-backdrop.is-map-fs { overflow: hidden; }
     @media (min-width: 480px) { .modal-backdrop { padding: 16px; } }
     .modal-backdrop.is-lightbox { z-index: 70; }
     .modal-card {
@@ -1598,7 +1710,7 @@
       border: 0;
       background: #0B0E13;
       grid-template-columns: 1fr;
-      grid-template-rows: auto 52% 1fr;
+      grid-template-rows: auto 56% 1fr;
     }
     @media (min-width: 900px) {
       .map-shell.is-fullscreen {
@@ -1656,7 +1768,7 @@
       overflow: hidden;
       min-height: 0;
     }
-    .map-shell.is-fullscreen .map-sidebar { display: flex; }
+    .map-shell.is-fullscreen .map-sidebar { display: flex; grid-row: 3; }
     @media (min-width: 900px) {
       .map-shell.is-fullscreen .map-sidebar {
         grid-column: 1;
@@ -1702,7 +1814,7 @@
       border-color: var(--brass);
     }
     .map-side-title { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ivory); line-height: 1.25; }
-    .map-side-date { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .map-side-date { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
     .map-side-btn.is-active .map-side-date { color: var(--brass-light); }
 
     .map-sidebar-preview {
@@ -1718,15 +1830,16 @@
 
     .map-viewport {
       position: relative;
-      height: 270px;
+      height: 340px;
       overflow: hidden;
       background: radial-gradient(circle at 52% 48%, rgba(28, 36, 48, 0.45), #0B0E13 78%);
       cursor: grab;
       touch-action: none;
       user-select: none;
     }
-    @media (min-width: 640px) { .map-viewport { height: 380px; } }
+    @media (min-width: 640px) { .map-viewport { height: 420px; } }
     .map-shell.is-fullscreen .map-viewport {
+      grid-row: 2;
       height: 100%;
       min-height: 0;
     }
@@ -1747,6 +1860,13 @@
     .map-viewport.is-dragging .map-stage { transition: none; }
 
     #tactical-svg-canvas { width: 100%; height: 100%; display: block; }
+    #tactical-svg-canvas text {
+      paint-order: stroke;
+      stroke: #0B0E13;
+      stroke-width: 4.2px;
+      stroke-linejoin: round;
+    }
+    #tactical-svg-canvas text.map-point-num { stroke: none; }
     .svg-layer { transition: opacity 0.3s ease; }
 
     .map-point-group { cursor: pointer; outline: none; transition: opacity 0.25s ease; }
@@ -1759,18 +1879,19 @@
 
     .map-hud-hint {
       position: absolute;
-      left: 12px;
-      bottom: 10px;
+      left: 10px;
+      bottom: 8px;
       z-index: 4;
       padding: 4px 9px;
       border-radius: 6px;
-      background: rgba(14, 17, 22, 0.86);
+      background: rgba(14, 17, 22, 0.88);
       border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 0.7rem;
+      font-size: 0.75rem;
       color: var(--muted);
       pointer-events: none;
     }
+    @media (max-width: 639px) { .map-hud-hint { display: none; } }
 
     .years-panel { padding: 16px; border-radius: 12px; background: var(--bg); }
     .years-grid { display: grid; gap: 12px; margin-top: 10px; }
@@ -1908,7 +2029,7 @@
 
         <nav class="main-nav" aria-label="Разделы сайта">
           <a href="#chronicle-24h" data-nav="home">Хроника суток</a>
-          <a href="#gallery-section" data-nav="gallery">Архив</a>
+          <a href="#gallery-section" data-nav="gallery">Архив и источники</a>
           <a href="#quiz-section" data-nav="quiz">Викторина</a>
         </nav>
 
@@ -1987,6 +2108,7 @@
                 </button>
               </div>
               <div id="radio-status-msg" class="radio-status hidden" aria-live="polite"></div>
+              <p class="radio-hist-note">Музыкальная стилизация эпохи: по пост. СНК СССР № 1750 от 25.06.1941 личные приёмники сдавались, в квартирах работали проводные репродукторы.</p>
             </div>
 
             <div class="drawer-divider" aria-hidden="true"></div>
@@ -2034,7 +2156,7 @@
       <a href="#chronicle-24h" data-nav="home">Хроника суток</a>
       <a href="#gallery-section" data-nav="gallery">
         <span class="tab-archive-short">Архив</span>
-        <span class="tab-archive-full">Архив</span>
+        <span class="tab-archive-full">Архив и источники</span>
       </a>
       <a href="#quiz-section" data-nav="quiz">Викторина</a>
     </nav>
@@ -2088,7 +2210,7 @@
           </div>
           <div class="kpi-card reveal-item" style="--reveal-delay: 120ms;">
             <div class="kpi-val red" data-count="16" data-decimals="0">16</div>
-            <div class="kpi-desc">дивизий московского народного ополчения</div>
+            <div class="kpi-desc">дивизий ополчения и московских стрелковых (12 + 4)</div>
           </div>
           <div class="kpi-card reveal-item" style="--reveal-delay: 180ms;">
             <div class="kpi-val" data-count="69" data-decimals="0">69</div>
@@ -2196,7 +2318,7 @@
 
               <div class="stack">
                 <p class="body-text">
-                  В <strong>05:00</strong> в Москве заканчивался комендантский час, введённый с <strong>20 октября 1941 года</strong> вместе с осадным положением (ранее с 27 июня движение по ночам запрещалось с 24:00 до 04:00). С <strong>15 октября 1941 года</strong> утро столицы ежедневно открывал гимн «Священная война», звучавший по Всесоюзному радио сразу после боя кремлёвских курантов.
+                  В <strong>05:00</strong> в Москве заканчивался комендантский час, введённый с <strong>20 октября 1941 года</strong> вместе с осадным положением (ранее с 27 июня движение по ночам запрещалось с 24:00 до 04:00). С <strong>15 октября 1941 года</strong> в <strong>06:00</strong> утро столицы ежедневно открывал гимн «Священная война», звучавший по проводным репродукторам сразу после боя кремлёвских курантов.
                 </p>
                 <p class="body-text">
                   Зима 1941/42 года принесла морозы <strong>−35…−43 °C</strong>. Из-за потери Донбасса и Подмосковного угольного бассейна к концу декабря свыше 800 жилых домов и больниц имели запас угля всего на 5–6 дней, а <strong>2400 крупных домов</strong> три месяца оставались без центрального отопления. В квартирах ставили железные печки-буржуйки и самодельные кирпичные печурки, окна заклеивали бумагой или забивали фанерой. С <strong>8 декабря 1941 года</strong> установили месячные нормы на соль (400 г) и спички (3 коробка).
@@ -2357,7 +2479,7 @@
                   К декабрю 1941 года из-за мобилизации и эвакуации в Москве осталось лишь <strong>20% довоенной численности рабочих</strong>. Места ушедших на фронт мужчин заняли свыше <strong>100 тыс. москвичек</strong> и подростки <strong>15–16 лет</strong>. Смены длились по <strong>12 часов</strong>, а в конце месяца рабочие нередко оставались ночевать прямо в цехах (воспоминания студента МВТУ им. Н. Э. Баумана <strong>О. Жгутова</strong>).
                 </p>
                 <p class="body-text">
-                  К концу 1941 года столичные предприятия отправили на фронт <strong>90 тыс. автоматов ППШ</strong>, отремонтировали <strong>1500 танков и бронемашин</strong>, наладили выпуск миномётов, снарядов и деталей для «катюш». На заводе «Калибр» шлифовальщица <strong>А. Шелухина</strong> перешла с двух на четыре станка. В учебных мастерских МВТУ под руководством проф. <strong>Н. Н. Рубцова</strong> отливали в кокиль корпуса 82-мм мин, собирали противотанковые ружья и сваривали «ежи».
+                  К концу 1941 года столичные предприятия отправили на фронт <strong>90 тыс. автоматов ППШ</strong>, отремонтировали <strong>1500 танков и бронемашин</strong>, наладили выпуск миномётов, снарядов и деталей для «катюш». На заводе «Калибр» шлифовальщица <strong>А. Шелухина</strong> перешла с двух на четыре станка. В учебных мастерских МВТУ под руководством проф. <strong>Н. Н. Рубцова</strong> отливали в кокиль корпуса 82-мм мин — газета <em>«Правда» от 29 октября 1941 года</em> писала: «Здесь делают противотанковые ружья, алюминиевые формы для бомб, отливают корпуса мин, производят противотанковые заграждения — „ежи“».
                 </p>
 
                 <div class="archival-sheet">
@@ -2392,7 +2514,7 @@
                 <span class="scene-time-pill">13:00</span>
                 <span class="scene-meta">Глава IV из VII • Продовольственное снабжение и школы тыла</span>
               </div>
-              <span class="scene-stat-pill">Карточки введены с 17 июля 1941 г.</span>
+              <span class="scene-stat-pill">Карточки введены с 17–18 июля 1941 г.</span>
             </div>
 
             <h2 class="scene-title">Обеденный перерыв. Продовольственные карточки и школы тыла</h2>
@@ -2416,7 +2538,7 @@
 
               <div class="stack">
                 <p class="body-text">
-                  С <strong>июля 1941 года</strong> в Москве действовала карточная система. Карточки выдавали на декаду (10 дней), чтобы в случае потери семья не осталась без хлеба на месяц. Рабочим оборонных предприятий полагалось <strong>800 г хлеба</strong> в день, остальным рабочим и служащим — <strong>400–500 г</strong>, иждивенцам и детям — <strong>300–400 г</strong>. По постановлению СНК СССР и ЦК ВКП(б) от <strong>11 января 1942 года</strong> (с 14 января) нормы скорректировали: 700, 600, 500 и 400 г соответственно.
+                  По приказу Наркомторга СССР № 275 (с <strong>17 июля 1941 года</strong>) и постановлению СНК СССР от <strong>18 июля 1941 года</strong> в Москве действовала карточная система (талоны выдавали на 10 дней, чтобы при утере семья не осталась без хлеба на месяц). Первоначально рабочим полагалось <strong>800 г хлеба</strong> в сутки (в горячих цехах — <strong>1000 г</strong>), служащим — <strong>600 г</strong>, иждивенцам и детям — <strong>400 г</strong>. По постановлению СНК СССР № 32 от <strong>11 января 1942 года</strong> (с 14 января) нормы снизили: рабочим оборонных предприятий — <strong>700 г</strong>, остальным рабочим — <strong>600 г</strong>, служащим — <strong>500 г</strong>, иждивенцам и детям сохранили <strong>400 г</strong>.
                 </p>
                 <p class="body-text">
                   Учебный год начался <strong>15 сентября 1941 года</strong> только для 8–10-х классов — <strong>134 школы</strong> (34 788 учеников). В холодных классах сидели в пальто, после уроков собирали металлолом и заготавливали хвою для витаминных настоев. В Фонд обороны москвичи внесли около <strong>160 млн рублей</strong> наличными и драгоценности.
@@ -2500,7 +2622,7 @@
 
               <div class="stack">
                 <p class="body-text">
-                  К декабрю 1941 года из Москвы эвакуировали <strong>2,2 млн человек</strong> (в том числе <strong>350 тыс. детей</strong>), сотни заводов, вузов и театров: МВТУ им. Н. Э. Баумана — в Ижевск, Большой театр — в Куйбышев, Третьяковскую галерею — в Новосибирск. На строительство укреплений вышли <strong>600 тыс. москвичей</strong>: вручную рыли противотанковые рвы и ставили надолбы на Можайской линии и ближних подступах (студент МВТУ <strong>П. Лукашенко</strong> вырабатывал <strong>18 м³ грунта в день</strong> при норме 4 м³). В городе сформировали <strong>16 дивизий народного ополчения</strong>.
+                  К декабрю 1941 года из Москвы эвакуировали <strong>2,2 млн человек</strong> (в том числе <strong>350 тыс. детей</strong>), сотни заводов, вузов и театров: МВТУ им. Н. Э. Баумана — в Ижевск, Большой театр — в Куйбышев, Третьяковскую галерею — в Новосибирск. На строительство укреплений вышли <strong>600 тыс. москвичей</strong>: вручную рыли противотанковые рвы и ставили надолбы на Можайской линии и ближних подступах (студент МВТУ <strong>П. Лукашенко</strong> вырабатывал <strong>18 м³ грунта в день</strong> при норме 4 м³). В городе сформировали <strong>12 дивизий народного ополчения</strong> (июль 1941 г.) и <strong>4 московские стрелковые дивизии</strong> (октябрь 1941 г.).
                 </p>
                 <p class="body-text">
                   В столице развернули <strong>69 военных госпиталей</strong> (около 200 в регионе), над которыми шефствовали 750 предприятий. Медики вернули в строй <strong>72% раненых и 91% больных</strong>. В Боткинской больнице операционные оборудовали прямо в бомбоубежище.
@@ -2676,18 +2798,29 @@
 
               <div class="stack">
                 <p class="body-text">
-                  Во время ночных тревог на станциях и в тоннелях Московского метрополитена укрывались <strong>400–500 тыс. человек</strong>. По постановлению Моссовета от <strong>21 сентября 1941 года</strong>, до сигнала тревоги вниз пускали только женщин с детьми до 12 лет. В тоннелях на деревянных настилах стояли нары, на диванах вагонов спали малыши, работали медпункты, буфеты треста «Ларёк» и библиотеки-передвижки, а на станции <strong>«Новокузнецкая»</strong> перед детьми выступал <strong>Самуил Маршак</strong>.
+                  Во время ночных тревог на станциях и в тоннелях Московского метрополитена укрывались <strong>400–500 тыс. человек</strong>. По постановлению Моссовета от <strong>21 сентября 1941 года</strong>, до сигнала тревоги вниз пускали только детей и женщин с детьми до 12 лет. В тоннелях на деревянных настилах стояли нары, на диванах вагонов спали малыши, работали медпункты и буфеты, а в январе 1942 года на станциях <strong>«Белорусская»</strong> и <strong>«Маяковская»</strong> для детей устраивали вечерние киносеансы («Александр Невский», «Василиса Прекрасная»).
                 </p>
                 <p class="body-text">
-                  В <strong>24:00</strong> начинался комендантский час. Главными вехами перелома стали <strong>25-минутный военный парад 7 ноября 1941 года</strong> на Красной площади и начало контрнаступления <strong>5–6 декабря 1941 года</strong>: советские войска отбросили врага на <strong>100–250 км</strong> и освободили более <strong>11 тыс. населённых пунктов</strong> (включая г. Калинин 16 декабря). <strong>18 февраля 1942 года</strong> на экраны вышел документальный фильм «Разгром немецких войск под Москвой».
+                  В <strong>24:00</strong> начинался комендантский час. Главными вехами перелома стали <strong>военный парад 7 ноября 1941 года</strong> на Красной площади (торжественный марш войск занял около 25 минут) и начало контрнаступления <strong>5–6 декабря 1941 года</strong>: советские войска отбросили врага на <strong>100–250 км</strong> и освободили более <strong>11 тыс. населённых пунктов</strong> (включая г. Калинин 16 декабря). <strong>18 февраля 1942 года</strong> на экраны вышел документальный фильм «Разгром немецких войск под Москвой».
                 </p>
 
                 <div class="archival-sheet">
-                  <div class="sheet-label">Ночь на ст. метро «Сокол» • Август 1941 г.</div>
+                  <div class="sheet-label">Ночь на ст. метро «Сокол» • 8 августа 1941 г.</div>
                   <blockquote class="sheet-quote">
                     «Внизу в 4 ряда на полу лежат люди, больше женщины и дети… Каждая семья имеет свой участок. Стелят газеты, потом одеяла и подушки… Пьют чай, даже с вареньем. Ходят друг к другу в гости, играют в домино и шахматы. По обе стороны туннеля стоят поезда, где на диванах спят маленькие дети».
                   </blockquote>
-                  <div class="sheet-source">— Врач московской «Скорой помощи» А. Г. Дрейцер (сб. «Москва прифронтовая. 1941–1942»)</div>
+                  <div class="sheet-source">— Врач московской «Скорой помощи» А. Г. Дрейцер (сб. «Москва прифронтовая. 1941–1942», 2001)</div>
+                </div>
+
+                <div class="chronicle-video-box">
+                  <div class="kicker">Документальная кинохроника • ЦСДФ, 18 февраля 1942 г.</div>
+                  <div class="compare-title" style="margin:0;">Фрагмент фильма «Разгром немецких войск под Москвой»</div>
+                  <video id="chronicle-video" class="chronicle-video-player" controls preload="metadata" playsinline poster="assets/img/14_End_of_Battle_of_Moscow_by_mos_ru_01.jpg">
+                    <source src="assets/video/battle_of_moscow_1942.mp4" type="video/mp4" />
+                  </video>
+                  <div id="chronicle-video-fallback" class="chronicle-video-fallback hidden">
+                    <strong>Архивный киноматериал (реж. Л. Варламов, И. Копалин, 1942 г.):</strong> съёмки фронтовых операторов — парад 7 ноября 1941 г., работа московских заводов, оборона подступов и зимнее контрнаступление Красной Армии. Для локального просмотра поместите видеофрагмент в <code>assets/video/battle_of_moscow_1942.mp4</code>.
+                  </div>
                 </div>
               </div>
             </div>
@@ -2710,7 +2843,7 @@
         <div class="section-header reveal-item">
           <div>
             <div class="kicker">Фотофонд, печать 1941–1942 гг. и библиография по ГОСТ Р 7.0.100–2018</div>
-            <h2 class="section-title">Архив</h2>
+            <h2 class="section-title">Архив и источники</h2>
             <p class="section-desc">
               Архивные фотографии РИА Новости и Главархива Москвы, репродукция плаката «Отстоим Москву!», выдержки из «Вечерней Москвы» от 2 февраля 1942 года и список использованных официальных источников.
             </p>
@@ -2726,7 +2859,7 @@
         </div>
 
         <div class="archive-jump-row reveal-item">
-          <span class="scene-meta">19 архивных материалов • 6 официальных источников (ГОСТ)</span>
+          <span id="archive-summary-meta" class="scene-meta">22 архивных материала • 8 официальных источников (ГОСТ)</span>
           <a href="#sources-list-block" class="btn-sm">↓ К списку источников (ГОСТ)</a>
         </div>
 
@@ -2755,8 +2888,8 @@
                   <p class="source-gost">
                     <strong>История России. 10 класс</strong> : учеб. для общеобразоват. организаций : в 3 ч. Ч. 2 / [М. М. Горинов, А. А. Данилов, М. Ю. Моруков и др.] ; под ред. акад. РАН А. В. Торкунова. — Москва : Просвещение, 2016. — 176 с. : ил., карт. — ISBN 978-5-09-037952-6.
                   </p>
-                  <p class="source-note">Опорная хронология Московской битвы, показатели эвакуации, карточной системы, народного ополчения и работы госпиталей.</p>
-                  <a href="https://prepod.nspu.ru/pluginfile.php/371690/mod_folder/content/0/%D0%A3%D1%87%D0%B5%D0%B1%D0%BD%D0%B8%D0%BA%2010%20%D0%BA%D0%BB%D0%B0%D1%81%D1%81%20%D0%98%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8F%20%D0%A0%D0%BE%D1%81%D1%81%D0%B8%D0%B8.pdf?forcedownload=1" target="_blank" rel="noopener noreferrer" class="source-link-btn">Открыть PDF учебника ↗</a>
+                  <p class="source-note">Опорная хронология Московской битвы, показатели эвакуации, карточной системы, народного ополчения и работы госпиталей (ФПУ Минпросвещения РФ).</p>
+                  <a href="https://prosv.ru/" target="_blank" rel="noopener noreferrer" class="source-link-btn">Издательство «Просвещение» ↗</a>
                 </li>
 
                 <li class="source-card">
@@ -2789,7 +2922,7 @@
                     <span class="source-badge">МГТУ им. Н. Э. Баумана</span>
                   </div>
                   <p class="source-gost">
-                    <strong>Битва за Москву</strong> : историко-документальные материалы об участии столицы и МВТУ им. Н. Э. Баумана в обороне Москвы (1941–1942 гг.) / Московский государственный технический университет им. Н. Э. Баумана. — Москва : МГТУ им. Н. Э. Баумана.
+                    <strong>Битва за Москву</strong> [Электронный ресурс] : историко-документальные материалы об участии столицы и МВТУ им. Н. Э. Баумана в обороне Москвы (1941–1942 гг.) / Науч.-техн. б-ка МГТУ им. Н. Э. Баумана. — Москва : МГТУ им. Н. Э. Баумана. — URL: https://library.bmstu.ru/static/Presentations/BattleForMoscow/bfm3.pdf (дата обращения: 01.12.2026).
                   </p>
                   <p class="source-note">Схемы 5 секторов обороны и Можайской линии, материалы маскировки Б. Иофана, воспоминания В. П. Пронина и студентов МВТУ.</p>
                   <a href="https://library.bmstu.ru/static/Presentations/BattleForMoscow/bfm3.pdf" target="_blank" rel="noopener noreferrer" class="source-link-btn">Открыть PDF (bfm3.pdf) ↗</a>
@@ -2820,6 +2953,33 @@
                     <strong>Москва на фронте и в тылу: Главархив — о материалах, посвящённых Московской битве</strong> [Электронный ресурс] // Официальный портал Мэра и Правительства Москвы (mos.ru). — URL: https://www.mos.ru/news/item/176484073/ (дата обращения: 01.12.2026).
                   </p>
                   <a href="https://www.mos.ru/news/item/176484073/" target="_blank" rel="noopener noreferrer" class="source-link-btn">Открыть на mos.ru ↗</a>
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <div class="sources-group-title">III. Периодическая печать 1942 г. и кинохроника</div>
+              <ol class="sources-list">
+                <li class="source-card">
+                  <div class="source-top">
+                    <span class="source-num">ИСТОЧНИК 07</span>
+                    <span class="source-badge">Периодика 1942 г.</span>
+                  </div>
+                  <p class="source-gost">
+                    <strong>Вечерняя Москва</strong> : орган МГК ВКП(б) и Моссовета. — 1942. — 2 февр. (№ 26 / 5467). — С. 1–2.
+                  </p>
+                  <p class="source-note">Заметки о трудовой вахте молодёжных бригад (С. Шаронов), учениях группы самозащиты МПВО дома № 14 по Неглинной ул., возобновлении лекций в МГУ и работе мастерской при 484-й школе.</p>
+                </li>
+
+                <li class="source-card">
+                  <div class="source-top">
+                    <span class="source-num">ИСТОЧНИК 08</span>
+                    <span class="source-badge">Кинохроника 1942 г.</span>
+                  </div>
+                  <p class="source-gost">
+                    <strong>Разгром немецких войск под Москвой</strong> [Видеозапись] : док. фильм / режиссёры Л. В. Варламов, И. П. Копалин ; Центральная студия кинохроники. — Москва, 1942 (премьера 18 февраля 1942 г.).
+                  </p>
+                  <p class="source-note">Подлинная документальная кинохроника обороны столицы, парада 7 ноября 1941 г. и зимнего контрнаступления советских войск.</p>
                 </li>
               </ol>
             </div>
@@ -2874,6 +3034,7 @@
             </div>
             <div id="quiz-final-verdict" class="quiz-verdict"></div>
             <p id="quiz-final-summary" class="quiz-summary-text"></p>
+            <div id="quiz-review-box" class="quiz-review-list hidden"></div>
             <button id="quiz-restart-btn" type="button" class="btn-primary">Пройти заново</button>
           </div>
         </div>
@@ -2893,7 +3054,7 @@
         <div>Автор: <strong>Антюфеев Александр Евгеньевич</strong></div>
         <div>2 курс, группа 825, специальность «Информационные системы и программирование» (ИСиП)</div>
         <div class="footer-supervisor">Научный руководитель: <strong>Шкурина Елизавета Сергеевна</strong></div>
-
+        <a href="#sources-list-block" class="footer-sources-btn" data-open-sources>Список источников (ГОСТ Р 7.0.100–2018) →</a>
       </div>
     </div>
   </footer>
@@ -2949,32 +3110,33 @@
 
                 <!-- Водные артерии: канал Москва — Волга и р. Москва -->
                 <path d="M585 28 Q610 115 628 195 Q642 252 652 292" fill="none" stroke="#263B50" stroke-width="6" stroke-linecap="round" opacity="0.88" />
-                <text x="598" y="88" fill="#7FA4C4" font-family="IBM Plex Mono, monospace" font-size="10">канал Москва — Волга</text>
+                <text x="582" y="132" text-anchor="end" fill="#7FA4C4" font-family="IBM Plex Mono, monospace" font-size="10.5">канал Москва — Волга</text>
                 <path d="M405 290 Q530 322 618 370 T738 408 T865 510 T1015 685" fill="none" stroke="#2B4257" stroke-width="10" stroke-linecap="round" opacity="0.9" />
-                <text x="920" y="618" fill="#7FA4C4" font-family="IBM Plex Mono, monospace" font-size="11" transform="rotate(42 920 618)">р. Москва</text>
+                <text x="926" y="620" fill="#7FA4C4" font-family="IBM Plex Mono, monospace" font-size="11" transform="rotate(42 926 620)">р. Москва</text>
 
-                <!-- Слой 1941: Можайская линия, внешний пояс МЗО, 5 секторов и ближний рубеж -->
+                <!-- Слой 1941 -->
                 <g id="svg-layer-1941" class="svg-layer">
                   <path d="M88 55 Q42 380 102 710" fill="none" stroke="rgba(148, 163, 184, 0.45)" stroke-width="2.5" stroke-dasharray="6 6" />
-                  <text x="20" y="34" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11">РЖЕВСКО-ВЯЗЕМСКИЙ РУБЕЖ (1941)</text>
+                  <text x="18" y="28" fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-size="11">РЖЕВСКО-ВЯЗЕМСКИЙ РУБЕЖ (1941)</text>
 
                   <path d="M225 65 Q172 380 242 708" fill="none" stroke="#9E2A2B" stroke-width="4" stroke-dasharray="14 6" />
-                  <text x="230" y="54" fill="#E57373" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">МОЖАЙСКАЯ ЛИНИЯ ОБОРОНЫ (ОКТЯБРЬ 1941)</text>
+                  <text x="225" y="54" fill="#E57373" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">МОЖАЙСКАЯ ЛИНИЯ ОБОРОНЫ (ОКТЯБРЬ 1941)</text>
 
-                  <g stroke="#E57373" stroke-width="2.6" opacity="0.82">
-                    <line x1="348" y1="150" x2="262" y2="128" />
-                    <polygon points="262,128 274,124 271,136" fill="#E57373" />
-                    <line x1="330" y1="380" x2="244" y2="380" />
-                    <polygon points="244,380 256,374 256,386" fill="#E57373" />
-                    <line x1="358" y1="600" x2="272" y2="622" />
-                    <polygon points="272,622 282,613 285,625" fill="#E57373" />
+                  <g stroke="#E57373" stroke-width="2.6" opacity="0.86">
+                    <line x1="354" y1="154" x2="264" y2="132" />
+                    <polygon points="264,132 276,128 273,140" fill="#E57373" />
+                    <line x1="336" y1="382" x2="246" y2="382" />
+                    <polygon points="246,382 258,376 258,388" fill="#E57373" />
+                    <line x1="360" y1="600" x2="274" y2="622" />
+                    <polygon points="274,622 284,613 287,625" fill="#E57373" />
                   </g>
+                  <text x="312" y="114" text-anchor="middle" fill="#E57373" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="10">КОНТРНАСТУПЛЕНИЕ (5–6.12.1941)</text>
 
                   <!-- Внешний пояс МЗО -->
                   <ellipse cx="740" cy="380" rx="310" ry="270" fill="rgba(184, 149, 82, 0.035)" stroke="#64748B" stroke-width="2.4" stroke-dasharray="10 6" />
-                  <text x="740" y="100" text-anchor="middle" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="10.5">ВНЕШНИЙ ПОЯС МЗО (Хлебниково • Нахабино • Красная Пахра • Домодедово)</text>
+                  <text x="740" y="98" text-anchor="middle" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="10.5">ВНЕШНИЙ ПОЯС МЗО (Хлебниково • Нахабино • Красная Пахра • Домодедово)</text>
 
-                  <!-- Ближний рубеж МЗО (15-20 км) + 5 секторов -->
+                  <!-- Ближний рубеж МЗО + 5 секторов -->
                   <circle cx="740" cy="380" r="215" fill="rgba(184, 149, 82, 0.04)" stroke="rgba(184, 149, 82, 0.45)" stroke-width="2" stroke-dasharray="7 5" />
                   <g stroke="rgba(184, 149, 82, 0.36)" stroke-width="1.3" stroke-dasharray="5 5">
                     <line x1="740" y1="380" x2="740" y2="165" />
@@ -2984,111 +3146,111 @@
                     <line x1="740" y1="380" x2="535" y2="314" />
                   </g>
                   <g fill="#CBD5E1" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="10" text-anchor="middle">
-                    <text x="842" y="218">СЕКТОР I (ВАМИ)</text>
-                    <text x="905" y="424">СЕКТОР II (Акад. им. Ленина)</text>
-                    <text x="740" y="578">СЕКТОР III (Акад. им. Фрунзе)</text>
-                    <text x="572" y="468">СЕКТОР IV (Арт. академия)</text>
-                    <text x="620" y="212">СЕКТОР V (ВИА им. Куйбышева)</text>
+                    <text x="852" y="212">СЕКТОР I (ВАММ)</text>
+                    <text x="938" y="348">СЕКТОР II (Акад. им. Ленина)</text>
+                    <text x="740" y="584">СЕКТОР III (Акад. им. Фрунзе)</text>
+                    <text x="568" y="464">СЕКТОР IV (Арт. академия)</text>
+                    <text x="618" y="196">СЕКТОР V (ВИА им. Куйбышева)</text>
                   </g>
                 </g>
 
-                <!-- Слой 1942: Дополнительная линия укреплений (ГКО от 8.04.1942) и Подольско-Кунцевский пояс -->
+                <!-- Слой 1942 -->
                 <g id="svg-layer-1942" class="svg-layer">
                   <ellipse cx="740" cy="380" rx="355" ry="316" fill="none" stroke="#D4B475" stroke-width="2.4" stroke-dasharray="5 7" opacity="0.82" />
-                  <text x="740" y="54" text-anchor="middle" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">ДОПОЛНИТЕЛЬНАЯ ЛИНИЯ УКРЕПЛЕНИЙ (ГКО ОТ 8.04.1942)</text>
+                  <text x="740" y="48" text-anchor="middle" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">ДОПОЛНИТЕЛЬНАЯ ЛИНИЯ УКРЕПЛЕНИЙ (ГКО ОТ 8.04.1942)</text>
                   <path d="M460 445 Q555 612 765 654" fill="none" stroke="#D4B475" stroke-width="3.2" stroke-dasharray="10 4" opacity="0.88" />
                 </g>
 
                 <!-- 3 городских кольца Москвы -->
                 <circle cx="740" cy="380" r="142" fill="none" stroke="rgba(184, 149, 82, 0.42)" stroke-width="1.6" />
-                <text x="740" y="534" text-anchor="middle" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="9.5">ОКРУЖНАЯ Ж/Д</text>
+                <text x="740" y="536" text-anchor="middle" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="10">ОКРУЖНАЯ Ж/Д</text>
                 <circle cx="740" cy="380" r="76" fill="rgba(158, 42, 43, 0.16)" stroke="#9E2A2B" stroke-width="2.2" />
-                <text x="740" y="470" text-anchor="middle" fill="#E57373" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="9.5">САДОВОЕ КОЛЬЦО</text>
+                <text x="740" y="472" text-anchor="middle" fill="#E57373" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="10">САДОВОЕ КОЛЬЦО</text>
                 <circle cx="740" cy="380" r="38" fill="none" stroke="rgba(244, 241, 234, 0.25)" stroke-width="1.2" stroke-dasharray="3 3" />
 
                 <!-- 10 КЛЮЧЕВЫХ ТОЧЕК -->
-                <g class="map-point-group is-active" data-point="1" data-years="1941" data-cx="740" data-cy="376" tabindex="0" role="button" aria-pressed="true" aria-label="Точка 1: Кремль, Большой театр и гостиница Москва">
-                  <circle cx="740" cy="376" r="24" fill="transparent" />
-                  <circle cx="740" cy="376" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="740" cy="376" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
-                  <text x="740" y="380" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">1</text>
-                  <text x="760" y="380" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Кремль и Большой театр</text>
+                <g class="map-point-group is-active" data-point="1" data-years="1941" data-cx="740" data-cy="386" tabindex="0" role="button" aria-pressed="true" aria-label="Точка 1: Кремль, Большой театр и гостиница Москва">
+                  <circle cx="740" cy="386" r="24" fill="transparent" />
+                  <circle cx="740" cy="386" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="740" cy="386" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
+                  <text class="map-point-num" x="740" y="390" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">1</text>
+                  <text x="760" y="391" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Кремль и Большой театр</text>
                 </g>
 
-                <g class="map-point-group" data-point="2" data-years="1941" data-cx="700" data-cy="412" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 2: Станции метро Маяковская и Новокузнецкая">
-                  <circle cx="700" cy="412" r="24" fill="transparent" />
-                  <circle cx="700" cy="412" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="700" cy="412" r="13" fill="#1E3A8A" stroke="#F4F1EA" stroke-width="2" />
-                  <text x="700" y="416" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">2</text>
-                  <text x="680" y="416" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Метро «Маяковская»</text>
+                <g class="map-point-group" data-point="2" data-years="1941" data-cx="712" data-cy="348" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 2: Станции метро Маяковская и Белорусская">
+                  <circle cx="712" cy="348" r="24" fill="transparent" />
+                  <circle cx="712" cy="348" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="712" cy="348" r="13" fill="#1E3A8A" stroke="#F4F1EA" stroke-width="2" />
+                  <text class="map-point-num" x="712" y="352" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">2</text>
+                  <text x="692" y="352" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Метро «Маяковская»</text>
                 </g>
 
-                <g class="map-point-group" data-point="3" data-years="1941" data-cx="806" data-cy="428" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 3: Минные станции и баррикады">
-                  <circle cx="806" cy="428" r="24" fill="transparent" />
-                  <circle cx="806" cy="428" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="806" cy="428" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
-                  <text x="806" y="432" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">3</text>
-                  <text x="826" y="432" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Минные станции и баррикады</text>
+                <g class="map-point-group" data-point="3" data-years="1941" data-cx="810" data-cy="448" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 3: Минные станции и баррикады">
+                  <circle cx="810" cy="448" r="24" fill="transparent" />
+                  <circle cx="810" cy="448" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="810" cy="448" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
+                  <text class="map-point-num" x="810" y="452" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">3</text>
+                  <text x="830" y="452" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Минные станции и баррикады</text>
                 </g>
 
-                <g class="map-point-group" data-point="4" data-years="1941" data-cx="688" data-cy="332" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 4: Белорусский вокзал и ул. Горького">
-                  <circle cx="688" cy="332" r="24" fill="transparent" />
-                  <circle cx="688" cy="332" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="688" cy="332" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
-                  <text x="688" y="336" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">4</text>
-                  <text x="668" y="336" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Белорусский вокзал</text>
+                <g class="map-point-group" data-point="4" data-years="1941" data-cx="682" data-cy="312" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 4: Белорусский вокзал и ул. Горького">
+                  <circle cx="682" cy="312" r="24" fill="transparent" />
+                  <circle cx="682" cy="312" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="682" cy="312" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
+                  <text class="map-point-num" x="682" y="316" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">4</text>
+                  <text x="662" y="316" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Белорусский вокзал</text>
                 </g>
 
-                <g class="map-point-group" data-point="5" data-years="1941" data-cx="584" data-cy="248" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 5: Северо-западный рубеж (Химки, Щукино)">
-                  <circle cx="584" cy="248" r="24" fill="transparent" />
-                  <circle cx="584" cy="248" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="584" cy="248" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
-                  <text x="584" y="252" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">5</text>
-                  <text x="564" y="246" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Химки — Щукино</text>
-                  <text x="564" y="261" text-anchor="end" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="9.5">ДОТ и 3-я дивизия</text>
+                <g class="map-point-group" data-point="5" data-years="1941" data-cx="568" data-cy="242" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 5: Северо-западный рубеж (Химки, Щукино)">
+                  <circle cx="568" cy="242" r="24" fill="transparent" />
+                  <circle cx="568" cy="242" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="568" cy="242" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
+                  <text class="map-point-num" x="568" y="246" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">5</text>
+                  <text x="548" y="240" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Химки — Щукино</text>
+                  <text x="548" y="255" text-anchor="end" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="10">ДОТ и 3-я дивизия</text>
                 </g>
 
-                <g class="map-point-group" data-point="6" data-years="1941" data-cx="228" data-cy="235" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 6: Крюково, Красная Поляна и Волоколамское напр.">
-                  <circle cx="228" cy="235" r="25" fill="transparent" />
-                  <circle cx="228" cy="235" r="21" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="228" cy="235" r="14" fill="#9E2A2B" stroke="#B89552" stroke-width="2.2" />
-                  <text x="228" y="239" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">6</text>
-                  <text x="250" y="231" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Крюково • Красная Поляна</text>
-                  <text x="250" y="247" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="10">Дубосеково • Волоколамск</text>
+                <g class="map-point-group" data-point="6" data-years="1941" data-cx="224" data-cy="248" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 6: Крюково, Красная Поляна и Волоколамское напр.">
+                  <circle cx="224" cy="248" r="25" fill="transparent" />
+                  <circle cx="224" cy="248" r="21" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="224" cy="248" r="14" fill="#9E2A2B" stroke="#B89552" stroke-width="2.2" />
+                  <text class="map-point-num" x="224" y="252" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">6</text>
+                  <text x="246" y="244" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Крюково • Красная Поляна</text>
+                  <text x="246" y="260" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="10">Дубосеково • Волоколамск</text>
                 </g>
 
-                <g class="map-point-group" data-point="7" data-years="1941 1942" data-cx="848" data-cy="296" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 7: Завод Калибр и МВТУ им. Баумана">
-                  <circle cx="848" cy="296" r="24" fill="transparent" />
-                  <circle cx="848" cy="296" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="848" cy="296" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
-                  <text x="848" y="300" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">7</text>
-                  <text x="868" y="300" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Завод «Калибр» и МВТУ</text>
+                <g class="map-point-group" data-point="7" data-years="1941 1942" data-cx="858" data-cy="286" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 7: Завод Калибр и МВТУ им. Баумана">
+                  <circle cx="858" cy="286" r="24" fill="transparent" />
+                  <circle cx="858" cy="286" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="858" cy="286" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
+                  <text class="map-point-num" x="858" y="290" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">7</text>
+                  <text x="878" y="290" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Завод «Калибр» и МВТУ</text>
                 </g>
 
-                <g class="map-point-group" data-point="8" data-years="1941 1942" data-cx="644" data-cy="296" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 8: Боткинская больница">
-                  <circle cx="644" cy="296" r="24" fill="transparent" />
-                  <circle cx="644" cy="296" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="644" cy="296" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
-                  <text x="644" y="300" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">8</text>
-                  <text x="624" y="300" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Боткинская больница</text>
+                <g class="map-point-group" data-point="8" data-years="1941 1942" data-cx="626" data-cy="284" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 8: Боткинская больница">
+                  <circle cx="626" cy="284" r="24" fill="transparent" />
+                  <circle cx="626" cy="284" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="626" cy="284" r="13" fill="#9E2A2B" stroke="#F4F1EA" stroke-width="2" />
+                  <text class="map-point-num" x="626" y="288" text-anchor="middle" fill="#F4F1EA" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">8</text>
+                  <text x="606" y="288" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Боткинская больница</text>
                 </g>
 
-                <g class="map-point-group" data-point="9" data-years="1941 1942" data-cx="592" data-cy="562" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 9: Юго-западный и Подольско-Кунцевский рубеж">
-                  <circle cx="592" cy="562" r="24" fill="transparent" />
-                  <circle cx="592" cy="562" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="592" cy="562" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
-                  <text x="592" y="566" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">9</text>
-                  <text x="572" y="560" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Кунцево • Тёплый Стан</text>
-                  <text x="572" y="575" text-anchor="end" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="9.5">Подольский рубеж</text>
+                <g class="map-point-group" data-point="9" data-years="1941 1942" data-cx="592" data-cy="568" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 9: Юго-западный и Подольско-Кунцевский рубеж">
+                  <circle cx="592" cy="568" r="24" fill="transparent" />
+                  <circle cx="592" cy="568" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="592" cy="568" r="13" fill="#B89552" stroke="#0E1116" stroke-width="2" />
+                  <text class="map-point-num" x="592" y="572" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11.5">9</text>
+                  <text x="572" y="566" text-anchor="end" fill="#F4F1EA" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Кунцево • Тёплый Стан</text>
+                  <text x="572" y="581" text-anchor="end" fill="#D4B475" font-family="IBM Plex Mono, monospace" font-size="10">Подольский рубеж</text>
                 </g>
 
-                <g class="map-point-group" data-point="10" data-years="1942" data-cx="962" data-cy="148" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 10: Дополнительная линия укреплений (ГКО 1942)">
-                  <circle cx="962" cy="148" r="24" fill="transparent" />
-                  <circle cx="962" cy="148" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
-                  <circle class="map-point-dot" cx="962" cy="148" r="13" fill="#D4B475" stroke="#0E1116" stroke-width="2" />
-                  <text x="962" y="152" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">10</text>
-                  <text x="982" y="145" fill="#D4B475" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Доп. линия ГКО</text>
-                  <text x="982" y="160" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="9.5">Апрель 1942 г.</text>
+                <g class="map-point-group" data-point="10" data-years="1942" data-cx="964" data-cy="148" tabindex="0" role="button" aria-pressed="false" aria-label="Точка 10: Дополнительная линия укреплений (ГКО 1942)">
+                  <circle cx="964" cy="148" r="24" fill="transparent" />
+                  <circle cx="964" cy="148" r="20" fill="none" stroke="#D4B475" stroke-width="2.4" class="map-point-active-ring" />
+                  <circle class="map-point-dot" cx="964" cy="148" r="13" fill="#D4B475" stroke="#0E1116" stroke-width="2" />
+                  <text class="map-point-num" x="964" y="152" text-anchor="middle" fill="#0E1116" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="11">10</text>
+                  <text x="984" y="145" fill="#D4B475" font-family="Golos Text, sans-serif" font-weight="600" font-size="11.5">Доп. линия ГКО</text>
+                  <text x="984" y="160" fill="#9FA6B2" font-family="IBM Plex Mono, monospace" font-size="10">Апрель 1942 г.</text>
                 </g>
               </svg>
             </div>
@@ -3312,7 +3474,7 @@
         '832': {
           freq: '832 кГц',
           title: '«В землянке»',
-          sub: 'Вечерний эфир • ноябрь 1941 г.',
+          sub: 'Вечерний эфир • стихи XI.1941, музыка II.1942',
           src: 'assets/audio/radio_832.mp3',
           gain: 1.0
         }
@@ -3412,8 +3574,11 @@
         const effective = getEffectiveVolume();
         if (gainNode && audioCtx) {
           gainNode.gain.setValueAtTime(effective, audioCtx.currentTime);
-        }
-        if (bgMusic) {
+          if (bgMusic) {
+            bgMusic.volume = 1;
+            bgMusic.muted = isMuted || clamped === 0;
+          }
+        } else if (bgMusic) {
           bgMusic.volume = effective;
           bgMusic.muted = isMuted || clamped === 0;
         }
@@ -3975,13 +4140,13 @@
         },
         {
           id: 2, group: '1941', years: ['1941'], badge: 'blue',
-          sector: 'ТОЧКА № 2 • ПОДЗЕМНЫЙ РУБЕЖ (1941)',
-          date: 'Сентябрь — ноябрь 1941 г.',
-          short: 'Ст. м. «Маяковская» / «Новокузнецкая»',
-          title: 'Станции метро «Маяковская» и «Новокузнецкая»',
+          sector: 'ТОЧКА № 2 • ПОДЗЕМНЫЙ РУБЕЖ (1941–1942)',
+          date: 'Сентябрь 1941 — январь 1942 г.',
+          short: 'Ст. м. «Маяковская» и «Белорусская»',
+          title: 'Станции метро «Маяковская», «Белорусская» и «Сокол»',
           photo: 'assets/img/i8_1481-1_b.jpg',
           caption: 'Москвичи на станции метро «Маяковская» во время ночной воздушной тревоги. Москва, 1941 г.',
-          desc: 'Московский метрополитен служил бесперебойным транспортом (закрывался лишь 16 октября 1941 г.) и бомбоубежищем для 400–500 тыс. москвичей. По постановлению Моссовета от 21 сентября 1941 г. до сигнала тревоги вниз пускали только женщин с детьми до 12 лет. На «Маяковской» 6 ноября прошло торжественное заседание Моссовета.'
+          desc: 'Московский метрополитен служил бесперебойным транспортом (закрывался лишь 16 октября 1941 г.) и бомбоубежищем для 400–500 тыс. москвичей. По постановлению Моссовета от 21 сентября 1941 г. до сигнала тревоги вниз пускали только детей и женщин с детьми до 12 лет. 6 ноября на «Маяковской» прошло заседание Моссовета, а с января 1942 г. на «Маяковской» и «Белорусской» шли детские вечерние киносеансы.'
         },
         {
           id: 3, group: '1941', years: ['1941'], badge: 'red',
@@ -4001,7 +4166,7 @@
           title: 'Белорусский вокзал и сектор обороны ул. Горького',
           photo: 'assets/img/image_f45c3a.jpeg',
           caption: 'Проводы добровольцев и призывников на фронт. Москва, 1941 г.',
-          desc: '26 июня 1941 г. на Белорусском вокзале впервые прозвучала «Священная война». С вокзалов уходили эвакуационные эшелоны (2,2 млн жителей) и 16 дивизий народного ополчения. Осенью вдоль ул. Горького от Белорусского вокзала до Кремля оборудовали сектор уличной обороны с ежами и противотанковыми тележками с толом.'
+          desc: '26 июня 1941 г. на Белорусском вокзале впервые прозвучала «Священная война». С вокзалов уходили эвакуационные эшелоны (2,2 млн жителей), 12 дивизий народного ополчения и 4 московские стрелковые дивизии. Осенью вдоль ул. Горького от Белорусского вокзала до Кремля оборудовали сектор уличной обороны с ежами и противотанковыми тележками с толом.'
         },
         {
           id: 5, group: '1941', years: ['1941'], badge: 'red',
@@ -4124,6 +4289,10 @@
       function setMapFullscreen(open) {
         mapIsFullscreen = Boolean(open);
         if (mapShell) mapShell.classList.toggle('is-fullscreen', mapIsFullscreen);
+        if (mapModal) {
+          mapModal.classList.toggle('is-map-fs', mapIsFullscreen);
+          if (mapIsFullscreen) mapModal.scrollTop = 0;
+        }
         if (mapFsBtn) {
           mapFsBtn.textContent = mapIsFullscreen ? 'Свернуть ⤡' : 'На весь экран ⤢';
           mapFsBtn.setAttribute('aria-pressed', String(mapIsFullscreen));
@@ -4285,8 +4454,13 @@
       document.querySelectorAll('[data-open-map]').forEach((btn) => {
         btn.addEventListener('click', () => {
           setMapFullscreen(false);
-          setMapZoom(1);
           openModal(mapModal);
+          if (window.innerWidth < 640) {
+            setMapZoom(1.65);
+            requestAnimationFrame(() => centerMapOnPoint(activeMapPointId || 1));
+          } else {
+            setMapZoom(1);
+          }
         });
       });
       document.getElementById('map-close-btn').addEventListener('click', () => {
@@ -4351,6 +4525,22 @@
         mapViewport.addEventListener('pointerup', endDrag);
         mapViewport.addEventListener('pointercancel', endDrag);
         mapViewport.addEventListener('lostpointercapture', endDrag);
+
+        let pinchStartDist = 0;
+        let pinchStartZoom = 1;
+        const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+        mapViewport.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 2) {
+            pinchStartDist = touchDist(e.touches);
+            pinchStartZoom = mapZoom;
+          }
+        }, { passive: true });
+        mapViewport.addEventListener('touchmove', (e) => {
+          if (e.touches.length === 2 && pinchStartDist > 0) {
+            e.preventDefault();
+            setMapZoom(pinchStartZoom * (touchDist(e.touches) / pinchStartDist));
+          }
+        }, { passive: false });
       }
 
       document.querySelectorAll('.map-point-group').forEach((g) => {
@@ -4461,7 +4651,7 @@
           caption: 'Будни прифронтовой Москвы. Фото М. Бачурина, ноябрь–декабрь 1941 г.',
           archive: 'Главархив Москвы',
           conspect: [
-            'С июля 1941 г. действовала карточная система: 800 г хлеба рабочим оборонных заводов, 400–500 г прочим рабочим и служащим, 300–400 г детям и иждивенцам.',
+            'С 17–18 июля 1941 г. действовала карточная система: рабочим — 800 г хлеба (в горячих цехах 1000 г), служащим — 600 г, детям и иждивенцам — 400 г; с 14 января 1942 г. нормы снизили до 700 / 600 / 500 / 400 г.',
             'С 15 сентября 1941 г. открылись 134 школы для 8–10-х классов (34 788 учеников).'
           ]
         },
@@ -4516,7 +4706,7 @@
           caption: 'Войска Красной Армии уходят прямо с парада 7 ноября 1941 г. на передовую.',
           archive: 'РИА Новости • № 669659',
           conspect: [
-            '7 ноября 1941 г., когда враг стоял в нескольких десятках километров от города, на Красной площади прошёл 25-минутный военный парад.',
+            '7 ноября 1941 г., когда враг стоял в нескольких десятках километров от города, на Красной площади прошёл военный парад (торжественный марш войск занял около 25 минут).',
             'Прямо с парада полки направлялись на передовую; событие имело огромное моральное значение для всей страны.'
           ]
         },
@@ -4540,7 +4730,7 @@
           conspect: [
             'Во время ночных налётов станции и тоннели метрополитена вмещали 400–500 тыс. москвичей.',
             'По постановлению Моссовета от 21 сентября 1941 г. до сигнала тревоги вниз пускали только женщин с детьми до 12 лет.',
-            'На станциях работали медпункты, буфеты треста «Ларёк» и библиотеки-передвижки.'
+            'На станциях работали медпункты и буфеты, а в январе 1942 г. на «Маяковской» и «Белорусской» шли вечерние детские киносеансы.'
           ]
         },
         {
@@ -4550,7 +4740,7 @@
           caption: 'Проводы добровольцев и призывников на фронт. 1941 г.',
           archive: 'Архив 1941 г.',
           conspect: [
-            'В Москве было сформировано 16 дивизий народного ополчения из рабочих, служащих, студентов и преподавателей.',
+            'В Москве было сформировано 12 дивизий народного ополчения (июль 1941 г.) и 4 московские стрелковые дивизии (октябрь 1941 г.).',
             'Значительная часть ополченцев приняла первый бой на дальних и ближних подступах к столице осенью 1941 года.'
           ]
         },
@@ -4595,6 +4785,39 @@
           conspect: [
             'В феврале 1942 г. после снятия непосредственной угрозы столице в Москве возобновили работу ведущие вузы.',
             'Школьники совмещали учёбу с работой в учебных мастерских на нужды фронта, а контроль распределения хлеба оставался строгим.'
+          ]
+        },
+        {
+          id: 'gal-20', cat: 'defense', catLabel: 'Оборона и ПВО',
+          title: 'Баррикады на улицах Москвы в осадном положении', date: 'Октябрь 1941 г.',
+          src: 'assets/img/15_moscow_barricade_1941.jpg',
+          caption: 'Строительство баррикады на одной из улиц Москвы в дни осадного положения. Октябрь 1941 г.',
+          archive: 'Главархив Москвы',
+          conspect: [
+            'Внутри столицы возвели три городских рубежа: по Окружной ж/д, Садовому и Бульварному кольцам.',
+            'Оборудовано 30 км надолбов, 10 км баррикад и 496 огневых точек в угловых зданиях.'
+          ]
+        },
+        {
+          id: 'gal-21', cat: 'defense', catLabel: 'Оборона и ПВО',
+          title: 'Артиллерийский ДОТ Московской линии обороны (Щукино)', date: 'Осень 1941 г.',
+          src: 'assets/img/16_shchukino_dot_1941.jpg',
+          caption: 'Сохранившийся артиллерийский ДОТ Московской линии обороны 1941 г. в районе Щукино.',
+          archive: 'Деп. культурного наследия',
+          conspect: [
+            'Северо-западный рубеж (Химки — Щукино — Коптево) 16 октября 1941 г. заняла 3-я Московская коммунистическая стрелковая дивизия.',
+            'Вдоль канала Москва — Волга возвели сеть железобетонных пушечных и пулемётных ДОТов.'
+          ]
+        },
+        {
+          id: 'gal-22', cat: 'defense', catLabel: 'Оборона и ПВО',
+          title: 'Дополнительная линия укреплений вокруг Москвы', date: 'Апрель — май 1942 г.',
+          src: 'assets/img/17_moscow_fortifications_1942.jpg',
+          caption: 'Москвичи на строительстве оборонительных сооружений на подступах к столице (1941–1942 гг.).',
+          archive: 'Главархив Москвы',
+          conspect: [
+            'К январю 1942 г. на Подольской и Кунцевской линиях построили 361 км противотанковых рвов и 571 пушечный ДОТ.',
+            '8 апреля 1942 г. ГКО постановил возвести дополнительную внешнюю линию укреплений силами 25 тыс. служащих столицы.'
           ]
         }
       ];
@@ -4697,16 +4920,28 @@
         const conspect = document.createElement('div');
         conspect.id = 'conspect-' + item.id;
         conspect.className = 'gal-conspect hidden';
+        const cHead = document.createElement('div');
+        cHead.className = 'gal-conspect-head';
         const cTitle = document.createElement('div');
         cTitle.className = 'sheet-label tight';
         cTitle.textContent = 'Краткий конспект';
+        const cClose = document.createElement('button');
+        cClose.type = 'button';
+        cClose.className = 'gal-conspect-close';
+        cClose.textContent = 'Закрыть ✕';
+        cHead.append(cTitle, cClose);
+
+        const cItemTitle = document.createElement('div');
+        cItemTitle.className = 'gal-conspect-title';
+        cItemTitle.textContent = item.title;
+
         const list = document.createElement('ul');
         item.conspect.forEach((line) => {
           const li = document.createElement('li');
           li.textContent = line;
           list.appendChild(li);
         });
-        conspect.append(cTitle, list);
+        conspect.append(cHead, cItemTitle, list);
 
         const toggle = document.createElement('button');
         toggle.type = 'button';
@@ -4717,20 +4952,22 @@
         tText.textContent = 'Читать конспект';
         const tArrow = document.createElement('span');
         tArrow.setAttribute('aria-hidden', 'true');
-        tArrow.textContent = '▼';
+        tArrow.textContent = '→';
         toggle.append(tText, tArrow);
 
-        toggle.addEventListener('click', () => {
-          const open = conspect.classList.contains('hidden');
+        const setConspectOpen = (open) => {
           conspect.classList.toggle('hidden', !open);
           toggle.classList.toggle('is-open', open);
           toggle.setAttribute('aria-expanded', String(open));
-          tText.textContent = open ? 'Свернуть конспект' : 'Читать конспект';
-          tArrow.textContent = open ? '▲' : '▼';
-        });
+          if (open) cClose.focus({ preventScroll: true });
+          else toggle.focus({ preventScroll: true });
+        };
 
-        body.append(meta, title, cap, toggle, conspect);
-        article.appendChild(body);
+        toggle.addEventListener('click', () => setConspectOpen(conspect.classList.contains('hidden')));
+        cClose.addEventListener('click', () => setConspectOpen(false));
+
+        body.append(meta, title, cap, toggle);
+        article.append(body, conspect);
         return article;
       }
 
@@ -4781,14 +5018,14 @@
           note: 'Под руководством академика Бориса Иофана фасады главных зданий расписали под обычные жилые кварталы, а над Мавзолеем возвели макет двухэтажного дома.'
         },
         {
-          q: 'Какая суточная норма хлеба полагалась рабочим оборонных предприятий Москвы после введения карточек в июле 1941 года?',
+          q: 'Какая базовая суточная норма хлеба полагалась рабочим Москвы после введения карточек в июле 1941 года?',
           options: [
-            { text: '800 граммов в сутки', correct: true },
+            { text: '800 граммов в сутки (в горячих цехах — 1000 г)', correct: true },
             { text: '500 граммов в сутки', correct: false },
             { text: '400 граммов в сутки', correct: false },
-            { text: '1000 граммов в сутки', correct: false }
+            { text: '300 граммов в сутки', correct: false }
           ],
-          note: 'С июля 1941 года рабочие оборонных предприятий получали 800 г хлеба в сутки, остальные рабочие и служащие — 400–500 г, иждивенцы и дети — 300–400 г.'
+          note: 'По приказу Наркомторга № 275 (с 17 июля 1941 г.) рабочие Москвы получали 800 г хлеба в сутки (в горячих цехах — 1000 г), служащие — 600 г, иждивенцы и дети — 400 г. С 14 января 1942 г. нормы снизили до 700 / 600 / 500 / 400 г.'
         },
         {
           q: 'Сколько оборонительных секторов внутри Москвы было создано приказом от 4 августа 1941 года?',
@@ -4869,12 +5106,14 @@
       const quizScoreFill = document.getElementById('quiz-score-fill');
       const quizFinalVerdict = document.getElementById('quiz-final-verdict');
       const quizFinalSummary = document.getElementById('quiz-final-summary');
+      const quizReviewBox = document.getElementById('quiz-review-box');
       const quizRestartBtn = document.getElementById('quiz-restart-btn');
 
       const LETTERS = ['А', 'Б', 'В', 'Г'];
       let quizSession = [];
       let quizIdx = 0;
       let quizCorrectCount = 0;
+      let quizMistakes = [];
       let quizLocked = false;
 
       function startQuiz() {
@@ -4885,6 +5124,7 @@
         }));
         quizIdx = 0;
         quizCorrectCount = 0;
+        quizMistakes = [];
         quizActiveView.classList.remove('hidden');
         quizResultView.classList.add('hidden');
         renderQuizQuestion();
@@ -4929,7 +5169,13 @@
         if (quizLocked) return;
         quizLocked = true;
 
-        if (isCorrect) quizCorrectCount += 1;
+        if (isCorrect) {
+          quizCorrectCount += 1;
+        } else {
+          const cur = quizSession[quizIdx];
+          const rightOpt = cur.options.find((o) => o.correct);
+          quizMistakes.push({ q: cur.q, right: rightOpt ? rightOpt.text : '', note: cur.note });
+        }
         quizScoreLive.textContent = 'Верных ответов: ' + quizCorrectCount;
 
         quizOptionsGrid.querySelectorAll('.quiz-opt').forEach((btn) => {
@@ -4956,7 +5202,7 @@
 
         if (window.innerWidth < 768) {
           requestAnimationFrame(() => {
-            quizNextBtn.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
+            quizFeedback.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'nearest' });
           });
         }
       }
@@ -4982,6 +5228,34 @@
 
         quizFinalVerdict.textContent = verdict;
         quizFinalSummary.textContent = 'Правильных ответов: ' + quizCorrectCount + ' из ' + total + ' (' + pct + '%). При повторном запуске порядок вопросов и вариантов ответа обновится.';
+
+        if (quizReviewBox) {
+          quizReviewBox.replaceChildren();
+          if (quizMistakes.length) {
+            const head = document.createElement('div');
+            head.className = 'kicker';
+            head.textContent = 'Разбор ошибок (' + quizMistakes.length + '):';
+            quizReviewBox.appendChild(head);
+            quizMistakes.forEach((m) => {
+              const card = document.createElement('div');
+              card.className = 'quiz-review-item';
+              const qEl = document.createElement('div');
+              qEl.className = 'quiz-review-q';
+              qEl.textContent = m.q;
+              const okEl = document.createElement('div');
+              okEl.className = 'quiz-review-ok';
+              okEl.textContent = 'Верный ответ: ' + m.right;
+              const nEl = document.createElement('div');
+              nEl.className = 'quiz-review-note';
+              nEl.textContent = m.note;
+              card.append(qEl, okEl, nEl);
+              quizReviewBox.appendChild(card);
+            });
+            quizReviewBox.classList.remove('hidden');
+          } else {
+            quizReviewBox.classList.add('hidden');
+          }
+        }
       }
 
       if (quizNextBtn) {
@@ -5001,20 +5275,21 @@
       /* ===== КОНСТРУКТОР ХЛЕБНОГО ПАЙКА (1000 Г) ===== */
       const breadNorms = {
         '1941': [
-          { id: 'def41', title: 'Рабочие оборонных предприятий', badge: '800 г / день', grams: 800, note: 'Высшая суточная норма по карточной системе, введённой в Москве в июле 1941 г.' },
-          { id: 'wrk41', title: 'Прочие рабочие и служащие', badge: '400–500 г / день', grams: 450, note: 'Установленная суточная норма 400–500 г хлеба (на шкале показано среднее значение 450 г).' },
-          { id: 'dep41', title: 'Иждивенцы и дети', badge: '300–400 г / день', grams: 350, note: 'Установленная суточная норма 300–400 г хлеба (на шкале показано среднее значение 350 г).' }
+          { id: 'hot41', title: 'Рабочие горячих и подземных цехов', badge: '1000 г / день', grams: 1000, note: 'Высшая норма по приказу Наркомторга СССР № 275 (введена в Москве с 17 июля 1941 г.).' },
+          { id: 'wrk41', title: 'Рабочие и ИТР', badge: '800 г / день', grams: 800, note: 'Основная рабочая норма по карточной системе Москвы с 17–18 июля 1941 г.' },
+          { id: 'emp41', title: 'Служащие', badge: '600 г / день', grams: 600, note: 'Первоначальная норма служащих в Москве с июля 1941 г. (в январе 1942 г. снижена до 500 г).' },
+          { id: 'dep41', title: 'Иждивенцы и дети', badge: '400 г / день', grams: 400, note: 'Установленная суточная норма для иждивенцев и детей в Москве с июля 1941 г.' }
         ],
         '1942': [
-          { id: 'def42', title: 'Рабочие оборонных предприятий', badge: '700 г / день', grams: 700, note: 'Постановление СНК СССР и ЦК ВКП(б) от 11 января 1942 г. (введено с 14 января 1942 г.).' },
-          { id: 'wrk42', title: 'Рабочие остальных предприятий', badge: '600 г / день', grams: 600, note: 'Постановление СНК СССР и ЦК ВКП(б) от 11 января 1942 г. (введено с 14 января 1942 г.).' },
-          { id: 'emp42', title: 'Служащие', badge: '500 г / день', grams: 500, note: 'Постановление СНК СССР и ЦК ВКП(б) от 11 января 1942 г. (введено с 14 января 1942 г.).' },
-          { id: 'dep42', title: 'Иждивенцы и дети', badge: '400 г / день', grams: 400, note: 'Постановление СНК СССР и ЦК ВКП(б) от 11 января 1942 г. (введено с 14 января 1942 г.).' }
+          { id: 'def42', title: 'Рабочие оборонных предприятий', badge: '700 г / день', grams: 700, note: 'Постановление СНК СССР № 32 от 11 января 1942 г. (с 14 января; снижено с 800–1000 г).' },
+          { id: 'wrk42', title: 'Рабочие остальных предприятий', badge: '600 г / день', grams: 600, note: 'Постановление СНК СССР № 32 от 11 января 1942 г. (с 14 января; снижено с 800–1000 г).' },
+          { id: 'emp42', title: 'Служащие', badge: '500 г / день', grams: 500, note: 'Постановление СНК СССР № 32 от 11 января 1942 г. (с 14 января; снижено с 600 г).' },
+          { id: 'dep42', title: 'Иждивенцы и дети', badge: '400 г / день', grams: 400, note: 'Постановление СНК СССР № 32 от 11 января 1942 г. (норма оставлена без изменений).' }
         ]
       };
 
       let breadEra = '1941';
-      let breadCatId = 'def41';
+      let breadCatId = 'wrk41';
       let breadDays = 1;
 
       const breadModal = document.getElementById('bread-constructor-modal');
@@ -5250,7 +5525,8 @@
       }
 
       function switchView(viewName, opts) {
-        const options = Object.assign({ scrollTarget: null, hash: '', push: true }, opts || {});
+        const options = Object.assign({ scrollTarget: null, hash: '', push: true, initial: false }, opts || {});
+        const isSameView = currentView === viewName;
         closeToolsDrawer();
         currentView = viewName;
 
@@ -5262,7 +5538,7 @@
             gallerySec.classList.remove('hidden');
             gallerySec.classList.add('is-isolated');
             revealInside(gallerySec);
-            animateView(gallerySec);
+            if (!isSameView) animateView(gallerySec);
           }
         } else if (viewName === 'quiz') {
           if (heroSec) heroSec.classList.add('hidden');
@@ -5272,7 +5548,7 @@
             quizSec.classList.remove('hidden');
             quizSec.classList.add('is-isolated');
             revealInside(quizSec);
-            animateView(quizSec);
+            if (!isSameView) animateView(quizSec);
           }
         } else {
           if (gallerySec) {
@@ -5285,13 +5561,13 @@
           }
           if (heroSec) {
             heroSec.classList.remove('hidden');
-            revealInside(heroSec);
+            if (!options.initial) revealInside(heroSec);
           }
           if (chronicleSec) {
             chronicleSec.classList.remove('hidden');
-            revealInside(chronicleSec);
+            if (!options.initial) revealInside(chronicleSec);
           }
-          if (!options.scrollTarget) animateView(heroSec);
+          if (!options.initial && !isSameView && !options.scrollTarget) animateView(heroSec);
         }
 
         setNavActive(viewName);
@@ -5353,23 +5629,42 @@
 
 
 
-      function syncRouteFromHash(pushFlag) {
+      function syncRouteFromHash(pushFlag, isInitial = false) {
         const h = window.location.hash;
         if (h === '#gallery-section') {
-          switchView('gallery', { push: pushFlag });
+          switchView('gallery', { push: pushFlag, initial: isInitial });
         } else if (h === '#sources-list-block') {
-          switchView('gallery', { scrollTarget: sourcesBlock, push: pushFlag });
+          switchView('gallery', { scrollTarget: sourcesBlock, push: pushFlag, initial: isInitial });
         } else if (h === '#quiz-section') {
-          switchView('quiz', { push: pushFlag });
+          switchView('quiz', { push: pushFlag, initial: isInitial });
         } else if (h === '#chronicle-24h') {
-          switchView('home', { scrollTarget: chronicleSec, push: pushFlag });
+          switchView('home', { scrollTarget: chronicleSec, push: pushFlag, initial: isInitial });
         } else if (/^#scene-([0-6])$/.test(h)) {
           const idx = Number(h.replace('#scene-', ''));
-          switchView('home', { scrollTarget: chronicleSec, push: false });
+          switchView('home', { scrollTarget: chronicleSec, push: false, initial: isInitial });
           goToScene(idx, false, false);
         } else {
-          switchView('home', { push: pushFlag });
+          switchView('home', { push: pushFlag, initial: isInitial });
         }
+      }
+
+      document.querySelectorAll('[data-open-sources]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          switchView('gallery', { scrollTarget: sourcesBlock, hash: '#sources-list-block', push: true });
+        });
+      });
+
+      const chronicleVideo = document.getElementById('chronicle-video');
+      const chronicleVideoFallback = document.getElementById('chronicle-video-fallback');
+      if (chronicleVideo && chronicleVideoFallback) {
+        const showVideoFallback = () => {
+          chronicleVideo.classList.add('hidden');
+          chronicleVideoFallback.classList.remove('hidden');
+        };
+        chronicleVideo.addEventListener('error', showVideoFallback);
+        const srcEl = chronicleVideo.querySelector('source');
+        if (srcEl) srcEl.addEventListener('error', showVideoFallback);
       }
 
       buildBreadCategories();
@@ -5378,8 +5673,8 @@
       initScrollReveals();
       syncClock(scenes[0]);
 
-      window.addEventListener('hashchange', () => syncRouteFromHash(false));
-      syncRouteFromHash(false);
+      window.addEventListener('hashchange', () => syncRouteFromHash(false, false));
+      syncRouteFromHash(false, true);
     })();
   </script>
 </body>
