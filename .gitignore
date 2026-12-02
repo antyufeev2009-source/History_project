@@ -1,0 +1,8 @@
+*.py
+.vscode/
+__pycache__/
+site_publish/
+istoriya_10.pdf
+moskva_prifrontovaya.pdf
+assets/docs/istoriya_rossii_10_klass_ch2.pdf
+assets/docs/moskva_prifrontovaya_1941_1942.pdf
